@@ -27,7 +27,7 @@ button,.go{min-height:44px;cursor:pointer;border-radius:10px}
 <style>
 header.w{padding-top:16px}.bar{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-bottom:8px}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}.lang button{min-height:38px;padding:0 11px;border:0;border-radius:0;background:none;font-size:14px;font-weight:600;color:var(--sub)}.lang [aria-pressed=true]{background:var(--soft);color:var(--pur)}
-html:lang(ja){--f:.89}
+html:lang(ja){--f:.89}html:lang(ja) #app{font-size:14px}html:lang(ja) #q::placeholder{font-size:14px}
 :lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;word-break:normal}
 .brand{display:flex;align-items:center;gap:8px;font-size:max(12px,calc(22px*var(--f,1)));font-weight:800}.brand span{color:var(--pur)}
 .hero{position:relative;overflow:hidden;border-radius:24px;min-height:172px;padding:32px 38px;color:#1f1d36;background:linear-gradient(100deg,#dfeaff,#e0dafe 62%,#ffdff0)}
@@ -62,7 +62,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#5f38dc;flex:none}
 <main class="w">
 <div class="kind" id="kind" role="group" aria-label="투표 종류"><button data-k="" data-ja="全 <b></b>" data-en="All <b></b>">전체 <b></b></button><button data-k="daily" data-ja="毎日<i>する</i>投票 <b></b>" data-en="Daily<i> votes</i> <b></b>">매일 하는<i> 투표</i> <b></b></button><button data-k="once" data-ja="期限内<i>にすればOKの投票</i> <b></b>" data-en="<i>Any time before </i><u>Deadline</u> <b></b>">기한 안에<i> 하면 되는 투표</i> <b></b></button><button data-k="hma" id="kHma" hidden>HMA <b></b></button></div>
 <div class="who" id="who" role="group" aria-label="후보로 거르기"></div>
-<div class="tools"><select id="app" aria-label="앱으로 거르기"></select><input type="search" id="q" placeholder="이름 검색" aria-label="투표 이름 검색"><label class="ck"><input type="checkbox" id="left"><span data-ja="未投票のみ" data-en="Not voted">안 한 것만</span></label></div>
+<div class="tools"><select id="app" aria-label="앱으로 거르기"></select><input type="search" id="q" placeholder="검색" aria-label="투표 이름 검색"><label class="ck"><input type="checkbox" id="left"><span data-ja="未投票のみ" data-en="Not voted">안 한 것만</span></label></div>
 <p class="sub" id="msg" role="status"></p>
 <style>
 section{display:grid;gap:12px}
@@ -219,7 +219,7 @@ function render(){
 }
 const mark=()=>today()+all().map(v=>dayOf(v)+phase(v)+urgent(v)+endOf(v)).join();
 setInterval(()=>{if(mark()!==sig)return render();const m={};all().forEach(v=>m[v.id]=v);document.querySelectorAll('.live .v').forEach(e=>{const v=m[e.dataset.id];if(v&&!v.noend)e.querySelector('.lf').textContent=left(endOf(v)-Date.now())})},15000);
-const setLang=l=>{lang=l;document.documentElement.lang=l;document.title=J('플레이브 투표 모아보기','PLAVE 投票まとめ','PLAVE Vote Tracker');$('q').placeholder=J('이름 검색','名前検索','Search');
+const setLang=l=>{lang=l;document.documentElement.lang=l;document.title=J('플레이브 투표 모아보기','PLAVE 投票まとめ','PLAVE Vote Tracker');$('q').placeholder=J('검색','検索','Search');
  document.querySelectorAll('[data-ja]').forEach(e=>{e.dataset.ko??=e.innerHTML;e.innerHTML=e.dataset[l]});
  $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  $('who').innerHTML=['',...WHO].map((w,i)=>`<label><input type="checkbox" id="w${i}" value="${w}">${w?nm(w):J('전체','全','All')}</label>`).join('')};
