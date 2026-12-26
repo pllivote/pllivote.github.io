@@ -110,7 +110,7 @@ footer{padding-block:32px 48px}
 </style>
 <h2 style="margin:36px 0 4px" data-ja="アプリ一覧" data-en="Apps">앱 바로가기</h2>
 <div id="apps"></div>
-<footer class="sub"><p><span id="upd"></span> <span data-ja="締切時刻はすべて韓国時間で、日本時間と同じです。時刻が公開されていない投票は「時刻未確認」と表示し、その日の23:59として計算しています。" data-en="Deadlines are converted from Korea Standard Time to your device&#39;s time zone. If a vote&#39;s closing time isn&#39;t published, it is marked “time unconfirmed” and counted as 23:59 KST that day.">마감 시각은 모두 한국시간입니다. 마감 시각이 공개되지 않은 투표는 ‘시각 미확인’으로 적고 그날 23:59로 계산했습니다.</span></p><p data-ja="ファンが作った非公式ページです。" data-en="Unofficial page made by a fan.">팬이 만든 비공식 페이지입니다.</p></footer>
+<footer class="sub"><p id="upd"></p><p data-ja="ファンが作った非公式ページです" data-en="Unofficial page made by a fan">팬이 만든 비공식 페이지입니다</p></footer>
 </main>
 <style>
 dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:92dvh;overflow:auto;padding:20px}
@@ -217,7 +217,7 @@ function render(){
  $('kind').querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.setAttribute('aria-pressed',k===S.kind);b.lastElementChild.textContent=k==='daily'?day.length:k==='hma'?hma.length:k?once.length:day.length+once.length});
  $('dayn').textContent=day.length;$('nown').textContent=main.length;$('day').textContent=df[lang].format(Date.now())+J(' 기준',' 時点','');
  const an=new Set(live.flatMap(v=>(v.links||[]).map(l=>l.app))).size;$('stat').textContent=J(`${an}개 앱 · ${live.length}개 투표 진행 중`+(urg?` · 곧 마감 ${urg}개`:''),`${an}アプリ・投票${live.length}件`+(urg?`・締切間近${urg}件`:''),`${an} apps · ${live.length} votes`+(urg?` · ${urg} closing soon`:''));
- $('upd').textContent=upd&&J(`투표 목록은 ${upd}에 마지막으로 확인했습니다.`,`投票リストの最終確認日は${upd}です。`,`Vote list last checked ${upd} (KST).`+tz());
+ $('upd').textContent=upd&&J('마지막 업뎃시간 ','最終更新 ','Last updated ')+when(Date.parse(upd.includes('T')?upd:upd+'T00:00+09:00'),!upd.includes('T'));
  $('who').querySelectorAll('input').forEach(c=>c.checked=c.value?S.who.includes(c.value):!S.who.length);
  const names=[...new Set([...Object.keys(APPS),...scope.flatMap(v=>(v.links||[]).map(l=>l.app)).filter(Boolean)])];
  if(S.app&&!names.includes(S.app))S.app='';
@@ -258,7 +258,7 @@ const IDS=['fTitle','fNote','fStart','fEnd','fa0','fu0','fa1','fu1','fa2','fu2']
 hot?.snapshot?.(()=>({q:$('q').value,open:$('dlg').open,ed:editing,v:IDS.map(i=>$(i).value),c:CK.map(i=>$(i).checked)}));
 const boot=d=>{d=d||{};if(d.q)$('q').value=d.q;render();if(d.open){open(d.ed);IDS.forEach((i,n)=>$(i).value=d.v[n]);CK.forEach((i,n)=>$(i).checked=!!d.c[n]);noEnd()}};
 hot?.ready?hot.ready(boot):boot(hot?.data);
-fetch('votes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{base=j;const u=j.find(v=>v.id==='_meta')?.updated;if(u)upd=u.replace(/-/g,'.');render()}).catch(()=>{$('msg').textContent=J('기본 투표 목록을 불러오지 못했습니다. 페이지를 새로 열어 주세요.','投票リストを読み込めませんでした。ページを開き直してください。','Could not load the vote list. Please reopen the page.')});
+fetch('votes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{base=j;const u=j.find(v=>v.id==='_meta')?.updated;if(u)upd=u;render()}).catch(()=>{$('msg').textContent=J('기본 투표 목록을 불러오지 못했습니다. 페이지를 새로 열어 주세요.','投票リストを読み込めませんでした。ページを開き直してください。','Could not load the vote list. Please reopen the page.')});
 (async()=>{if(!window.claude?.use)return;const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d)return;db=d;
  let ok=null;try{ok=u?await u.isOwner():null}catch{}edit=ok===true;$('add').hidden=!edit;render();
  const t=setTimeout(()=>$('msg').textContent='직접 추가한 투표를 아직 불러오지 못했습니다.',10000);
