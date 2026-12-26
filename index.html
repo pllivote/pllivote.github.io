@@ -98,7 +98,7 @@ html:lang(en) .v h3{font-size:17px}html:lang(en) .t b{font-size:15px}html:lang(e
 .v:has(.many) .links{grid-area:3/1/4/4;grid-auto-flow:column;grid-auto-columns:1fr}.v:has(.many) .go{min-width:0;padding:8px 4px}
 }
 </style>
-<div id="kDaily"><div class="hd"><h2><span data-ja="毎日する投票" data-en="Daily votes">매일 하는 투표</span> <span id="dayn"></span></h2><span class="sub" data-ja="締切が近い順・日本時間" data-en="Soonest first · your local time">마감 빠른 순 · 한국시간</span></div><section id="daily" class="live"></section></div>
+<div id="kDaily"><div class="hd"><h2><span data-ja="毎日する投票" data-en="Daily votes">매일 하는 투표</span> <span id="dayn"></span></h2><span class="sub" data-ja="締切が近い順・日本時間" data-en="Soonest first · local time">마감 빠른 순 · 한국시간</span></div><section id="daily" class="live"></section></div>
 <div id="kOnce"><div class="hd"><h2><span id="onceT">기한 안에 하면 되는 투표</span> <span id="nown"></span></h2><span class="sub" id="onceS"></span></div><section id="now" class="live"></section></div>
 <h2 style="margin:36px 0 10px" data-ja="まもなく始まる投票" data-en="Starting soon">곧 시작하는 투표</h2><section id="soon"></section>
 <details id="endbox"><summary style="padding:20px 0;cursor:pointer"><span data-ja="終了した投票" data-en="Ended">마감된 투표</span> <span id="endn"></span></summary><section id="end"></section></details>
@@ -213,7 +213,7 @@ function render(){
  $('soon').innerHTML=g.soon.map(row).join('')||none(J('예정된 투표가 없습니다.','予定されている投票はありません。','No upcoming votes.'));
  $('end').innerHTML=g.end.reverse().map(row).join('');$('endbox').hidden=!g.end.length;$('endn').textContent=g.end.length+J('개','件','');
  const live=scope.filter(v=>phase(v)==='now'),urg=live.filter(urgent).length;
- $('kDaily').hidden=S.kind!=='daily';$('kHma').hidden=!hmaOn;$('kind').classList.toggle('four',hmaOn);$('onceT').textContent=hk?J('HMA 한터뮤직어워즈 투표','HMA ハントミュージックアワード投票','Hanteo Music Awards votes'):every?J('전체 투표','すべての投票','All votes'):J('기한 안에 하면 되는 투표','期限内にすればOKの投票','Vote any time before the deadline');$('onceS').textContent=J('마감 빠른 순 · 한국시간','締切が近い順・日本時間','Soonest first · your local time');$('kOnce').hidden=S.kind==='daily';
+ $('kDaily').hidden=S.kind!=='daily';$('kHma').hidden=!hmaOn;$('kind').classList.toggle('four',hmaOn);$('onceT').textContent=hk?J('HMA 한터뮤직어워즈 투표','HMA ハントミュージックアワード投票','Hanteo Music Awards votes'):every?J('전체 투표','すべての投票','All votes'):J('기한 안에 하면 되는 투표','期限内にすればOKの投票','Vote any time before the deadline');$('onceS').textContent=J('마감 빠른 순 · 한국시간','締切が近い順・日本時間','Soonest first · local time');$('kOnce').hidden=S.kind==='daily';
  $('kind').querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.setAttribute('aria-pressed',k===S.kind);b.lastElementChild.textContent=k==='daily'?day.length:k==='hma'?hma.length:k?once.length:day.length+once.length});
  $('dayn').textContent=day.length;$('nown').textContent=main.length;$('day').textContent=df[lang].format(Date.now())+J(' 기준',' 時点','');
  const an=new Set(live.flatMap(v=>(v.links||[]).map(l=>l.app))).size;$('stat').textContent=J(`${an}개 앱 · ${live.length}개 투표 진행 중`+(urg?` · 곧 마감 ${urg}개`:''),`${an}アプリ・投票${live.length}件`+(urg?`・締切間近${urg}件`:''),`${an} apps · ${live.length} votes`+(urg?` · ${urg} closing soon`:''));
