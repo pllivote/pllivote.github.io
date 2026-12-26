@@ -60,7 +60,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#5f38dc;flex:none}
 .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-bottom:10px}
 </style>
 <main class="w">
-<div class="kind" id="kind" role="group" aria-label="투표 종류"><button data-k="" data-ja="すべて <b></b>" data-en="All <b></b>">전체 <b></b></button><button data-k="daily" data-ja="毎日<i>する</i>投票 <b></b>" data-en="Daily<i> votes</i> <b></b>">매일 하는<i> 투표</i> <b></b></button><button data-k="once" data-ja="期限内<i>にすればOKの投票</i> <b></b>" data-en="<i>Any time before </i><u>Deadline</u> <b></b>">기한 안에<i> 하면 되는 투표</i> <b></b></button><button data-k="hma" id="kHma" hidden>HMA <b></b></button></div>
+<div class="kind" id="kind" role="group" aria-label="투표 종류"><button data-k="" data-ja="全 <b></b>" data-en="All <b></b>">전체 <b></b></button><button data-k="daily" data-ja="毎日<i>する</i>投票 <b></b>" data-en="Daily<i> votes</i> <b></b>">매일 하는<i> 투표</i> <b></b></button><button data-k="once" data-ja="期限内<i>にすればOKの投票</i> <b></b>" data-en="<i>Any time before </i><u>Deadline</u> <b></b>">기한 안에<i> 하면 되는 투표</i> <b></b></button><button data-k="hma" id="kHma" hidden>HMA <b></b></button></div>
 <div class="who" id="who" role="group" aria-label="후보로 거르기"></div>
 <div class="tools"><select id="app" aria-label="앱으로 거르기"></select><input type="search" id="q" placeholder="이름 검색" aria-label="투표 이름 검색"><label class="ck"><input type="checkbox" id="left"><span data-ja="未投票のみ" data-en="Not voted">안 한 것만</span></label></div>
 <p class="sub" id="msg" role="status"></p>
@@ -222,7 +222,7 @@ setInterval(()=>{if(mark()!==sig)return render();const m={};all().forEach(v=>m[v
 const setLang=l=>{lang=l;document.documentElement.lang=l;document.title=J('플레이브 투표 모아보기','PLAVE 投票まとめ','PLAVE Vote Tracker');$('q').placeholder=J('이름 검색','名前検索','Search');
  document.querySelectorAll('[data-ja]').forEach(e=>{e.dataset.ko??=e.innerHTML;e.innerHTML=e.dataset[l]});
  $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
- $('who').innerHTML=['',...WHO].map((w,i)=>`<label><input type="checkbox" id="w${i}" value="${w}">${w?nm(w):J('전체','すべて','All')}</label>`).join('')};
+ $('who').innerHTML=['',...WHO].map((w,i)=>`<label><input type="checkbox" id="w${i}" value="${w}">${w?nm(w):J('전체','全','All')}</label>`).join('')};
 // a shared #ko, #ja or #en link wins, then the last choice, then the browser's language
 setLang(/^#(ja|ko|en)$/.test(location.hash)?location.hash.slice(1):S.lang||(/^(ja|ko)/i.exec(navigator.language)?.[0].toLowerCase()||'en'));
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b){S.lang=b.dataset.l;save();setLang(S.lang);render()}};
