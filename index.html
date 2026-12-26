@@ -217,7 +217,7 @@ function render(){
  $('kind').querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.setAttribute('aria-pressed',k===S.kind);b.lastElementChild.textContent=k==='daily'?day.length:k==='hma'?hma.length:k?once.length:day.length+once.length});
  $('dayn').textContent=day.length;$('nown').textContent=main.length;$('day').textContent=df[lang].format(Date.now())+J(' 기준',' 時点','');
  const an=new Set(live.flatMap(v=>(v.links||[]).map(l=>l.app))).size;$('stat').textContent=J(`${an}개 앱 · ${live.length}개 투표 진행 중`+(urg?` · 곧 마감 ${urg}개`:''),`${an}アプリ・投票${live.length}件`+(urg?`・締切間近${urg}件`:''),`${an} apps · ${live.length} votes`+(urg?` · ${urg} closing soon`:''));
- const ut=Date.parse(upd.includes('T')?upd:upd+'T00:00+09:00');$('upd').textContent=upd&&(lang==='en'?'Last updated '+new Intl.DateTimeFormat(enL,{year:'numeric',month:'short',day:'numeric'}).format(ut)+(upd.includes('T')?' '+enT.format(ut):''):J('마지막 갱신시간 ','最終更新 ')+upd.slice(0,16).replace(/-/g,'.').replace('T',' '));
+ const ut=Date.parse(upd.includes('T')?upd:upd+'T00:00+09:00');$('upd').textContent=upd&&(lang==='en'?'Last updated '+new Intl.DateTimeFormat(enL,{year:'numeric',month:'short',day:'numeric'}).format(ut)+(upd.includes('T')?' '+enT.format(ut):''):J('마지막 업데이트 ','最終更新 ')+upd.slice(0,16).replace(/-/g,'.').replace('T',' '));
  $('who').querySelectorAll('input').forEach(c=>c.checked=c.value?S.who.includes(c.value):!S.who.length);
  const names=[...new Set([...Object.keys(APPS),...scope.flatMap(v=>(v.links||[]).map(l=>l.app)).filter(Boolean)])];
  if(S.app&&!names.includes(S.app))S.app='';
