@@ -235,7 +235,7 @@ function render(){
  const names=[...new Set([...Object.keys(APPS),...scope.flatMap(v=>(v.links||[]).map(l=>l.app)).filter(Boolean)])];
  if(S.app&&!names.includes(S.app))S.app='';
  $('app').innerHTML=`<option value="">${J('모든 앱','全アプリ','All apps','全部APP')}</option>`+names.map(a=>`<option value="${esc(a)}"${a===S.app?' selected':''}>${esc(nm(a))}</option>`).join('');
- $('apps').innerHTML=Object.keys(APPS).map(a=>{const c=live.filter(v=>(v.links||[]).some(l=>l.app===a)).length;return `<a${nm(a).length>12?' class="long"':''} target="_blank" rel="noopener" href="${esc(tile(a))}">${ic(a)}<div><b>${esc(nm(a))}</b><span>${c?c+J('개 진행 중','件開催中',' open','個進行中'):J('확인된 투표 없음','確認できた投票なし','No confirmed votes','目前沒有投票')}</span></div></a>`}).join('');
+ $('apps').innerHTML=Object.keys(APPS).map(a=>{const c=live.filter(v=>(v.links||[]).some(l=>l.app===a)).length;return `<a${nm(a).length>12?' class="long"':''} target="_blank" rel="noopener" href="${esc(tile(a))}">${ic(a)}<div><b>${esc(nm(a))}</b><span>${c?c+J('개 진행 중','件開催中',' open','個進行中'):J('확인된 투표 없음','確認できた投票なし','No confirmed votes','暫無投票')}</span></div></a>`}).join('');
  $('left').checked=S.left;sig=mark();
 }
 const mark=()=>today()+all().map(v=>dayOf(v)+phase(v)+urgent(v)+endOf(v)).join();
