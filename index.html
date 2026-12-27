@@ -87,11 +87,6 @@ section{display:grid;gap:12px}
 .links{display:grid;gap:6px}
 .go{display:grid;place-items:center;padding:8px;background:var(--soft);color:var(--pur);text-decoration:none;font-weight:700;font-size:max(12px,calc(15px*var(--f,1)));line-height:calc(15px*1.5);text-align:center}.go:hover{background:#5f38dc;color:#fff}
 html:lang(en) .v h3{font-size:17px}html:lang(en) .t b{font-size:15px}html:lang(en) .t span{font-size:13px}.t i{font-style:normal}@media(min-width:761px){.t i{display:none}}@media(max-width:760px){.t b br{display:none}html:lang(en) .t b{font-size:14px}}@media(max-width:760px){html:lang(en) .v h3{font-size:16px}html:lang(ja) .v h3{font-size:14px}}
-.pt{display:grid;grid-template-columns:48px 1fr auto;gap:4px 16px;align-items:center;margin-top:12px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:18px}
-.pt .ic{width:48px;height:48px}.pt div>b{display:block;font-size:max(12px,calc(16px*var(--f,1)));line-height:24px}.pt ol{margin:4px 0 0;padding-left:1.3em;font-size:max(12px,calc(14px*var(--f,1)));line-height:22px}.pt ol+p{margin:4px 0 0;color:var(--sub);font-size:max(12px,calc(14px*var(--f,1)));line-height:22px}
-.pt .go{display:flex;align-items:center;justify-content:center;min-width:124px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--soft);color:var(--pur);font-weight:700;font-size:max(12px,calc(15px*var(--f,1)));text-decoration:none;white-space:nowrap}
-.pt details{grid-column:2/-1;font-size:max(12px,calc(14px*var(--f,1)));line-height:22px;color:var(--sub)}.pt summary{display:inline-block;padding:8px 0;color:var(--pur);font-weight:600;cursor:pointer}.pt summary::before{content:"▸ "}.pt details[open] summary::before{content:"▾ "}.pt details p{margin:0 0 6px}.pt details p b{display:inline;font-size:inherit;line-height:inherit;color:var(--ink)}
-@media(max-width:760px){.pt{grid-template-columns:40px 1fr;gap:10px 12px;padding:16px}.pt .ic{width:40px;height:40px;align-self:start}.pt .go{grid-column:1/-1}.pt details{grid-column:1/-1}}
 .none{padding:24px;border:1px dashed var(--line);border-radius:20px;color:var(--sub)}
 @media(max-width:760px){
 .v{grid-template-columns:40px minmax(0,1fr) auto;gap:10px 12px;padding:14px;border-radius:18px}
@@ -113,8 +108,6 @@ html:lang(en) .v h3{font-size:17px}html:lang(en) .t b{font-size:15px}html:lang(e
 #apps .ic{width:36px;height:36px;border-radius:11px;font-size:14px}#apps a:hover{border-color:#7a5cf0}#apps .long b{font-size:13px;letter-spacing:-.4px;white-space:nowrap}#apps b{display:block;font-weight:700;font-size:max(12px,calc(15px*var(--f,1)));line-height:calc(15px*1.5)}#apps span{font-size:max(12px,calc(13px*var(--f,1)));line-height:calc(13px*1.5);color:var(--sub)}
 footer{padding-block:32px 48px}
 </style>
-<h2 style="margin:36px 0 4px" data-ja="🎁 投票アイテム集め" data-en="🎁 Earn free votes">🎁 투표재화모으기</h2>
-<div id="pts"></div>
 <h2 style="margin:36px 0 4px" data-ja="アプリ一覧" data-en="Apps">앱 바로가기</h2>
 <div id="apps"></div>
 <footer class="sub"><p id="upd"></p><p data-ja="PLLIが作った非公式ページです" data-en="Unofficial page made by a PLLI">PLLI가 만든 비공식 페이지입니다</p></footer>
@@ -206,14 +199,7 @@ return `<article class="v${p==='now'&&urgent(v)?' red':''}${dn?' done':''}" data
 const isHma=v=>/한터뮤직어워즈|HMA|후즈팬덤상/.test(v.title),HMA=['본상','OST','버추얼','국내 인기상','글로벌 인기상','포브스'];
 const rank=v=>{const i=isHma(v)?HMA.findIndex(k=>v.title.includes(k)):-1;return i>=0?i:(v.links||[]).some(l=>l.app==='멜론')?50:99};
 const none=t=>`<p class="none">${t}</p>`;
-// how to collect free votes, one card per app; facts from the app's own guide page
-const PTS=[{app:'후즈팬',url:'https://whosfan.com/contents/6b17bb53b2143522fe08e525',
-steps:()=>J(['버튼을 누르고 <b>Video Ad Mission(광고 영상 시청하기)</b> 배너 선택','광고를 보고 투표권 받기','<b>MY &gt; 내 투표권</b>에서 확인'],['ボタンを押して <b>Video Ad Mission</b> のバナーを選ぶ','広告を見て投票券をもらう','<b>MY &gt; My Voting Tickets</b> で確認'],['Tap the button, then the <b>Video Ad Mission</b> banner','Watch ads to get voting tickets','Check them in <b>MY &gt; My Voting Tickets</b>']),
-note:()=>J('1시간에 최대 30장 · 후즈팬 앱에서만 가능','1時間に最大30枚・アプリのみ（英語表示）','Up to 30 tickets per hour · Whosfan mobile app only'),
-help:()=>J(['광고가 안 나올 때','<b>iPhone</b> 설정 &gt; 개인정보 보호 및 보안 &gt; 추적 &gt; 후즈팬 켜기','<b>Android</b> 설정 &gt; Google &gt; 광고 &gt; 광고 개인 최적화 켜기'],['広告が出ないとき','<b>iPhone</b> 設定 &gt; プライバシーとセキュリティ &gt; トラッキング &gt; Whosfanをオン','<b>Android</b> 設定 &gt; Google &gt; 広告 &gt; 広告のカスタマイズをオン'],['Ads not showing?','<b>iPhone</b> Settings &gt; Privacy &amp; Security &gt; Tracking &gt; turn on Whosfan','<b>Android</b> Settings &gt; Google &gt; Ads &gt; turn on Ad Personalization'])}];
-let ptLang='';
-function drawPts(){if(ptLang===lang)return;ptLang=lang;$('pts').innerHTML=PTS.map(x=>{const h=x.help();return `<div class="pt">${ic(x.app)}<div><b>${esc(nm(x.app))}</b><ol>${x.steps().map(s=>`<li>${s}</li>`).join('')}</ol><p>${x.note()}</p></div><a class="go" target="_blank" rel="noopener" href="${esc(x.url)}">${J('재화모으기','集める','Collect')}</a><details><summary>${h[0]}</summary><p>${h[1]}</p><p>${h[2]}</p></details></div>`}).join('')}
-function render(){drawPts();
+function render(){
  const list=all().sort((a,b)=>endOf(a)-endOf(b)||rank(a)-rank(b)),q=$('q').value.trim().toLowerCase();
  const scope=list,hmaOn=list.some(v=>isHma(v)&&phase(v)==='now');
  if(S.kind==='hma'&&!hmaOn&&list.length)S.kind='';
