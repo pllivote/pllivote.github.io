@@ -169,7 +169,7 @@ const IC={'후즈팬':['W','#38a5ea','#3563dc'],'엠넷플러스':['M+','#ff4fae
 const ic=a=>{const c=IC[a]||[String(a).slice(0,2),'#7a57ea','#4a30b8'];return `<i class="ic" aria-hidden="true" style="font-style:normal;background:linear-gradient(135deg,${c[1]},${c[2]})">${esc(c[0])}</i>`};
 // sites with their own Japanese and English pages: open the one for the chosen language
 const loc=u=>lang==='ko'?u:u.replace(/^https:\/\/fannstar\.tf\.co\.kr/,'https://'+J('','jp','en')+'.fannstar.tf.co.kr').replace(/^(https:\/\/www\.myloveidol\.com\/.*locale=)ko/,'$1'+J('','ja','en')).replace(/^https:\/\/fsn-app\.my1pick\.com\/app\/link\/[^#]*\?(?!.*lang=)[^#]*/,m=>m+'&lang='+lang).replace(/^https:\/\/fanplus\.co\.kr\/votes/,'https://fanplus.co.kr/'+J('','ja-JP','en-US')+'/votes');
-const url=l=>loc(/^https:\/\//.test(l.url||'')&&!(l.phone&&!/iPhone|iPad|iPod|Android/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))?l.url:APPS[l.app]||storeUrl(['',0,'',l.app],OS));
+const url=(l,w=J('',l.urlJa,l.urlEn)||l.url||'')=>loc(/^https:\/\//.test(w)&&!(l.phone&&!/iPhone|iPad|iPod|Android/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))?w:APPS[l.app]||storeUrl(['',0,'',l.app],OS));
 let upd='',base=[],over={},db=null,edit=false,editing=null,sig='';
 const st=(()=>{try{return JSON.parse(localStorage.plaveVote)||{}}catch{return{}}})();
 const S=Object.assign({kind:'',who:[],app:'',left:false,done:{}},st);
