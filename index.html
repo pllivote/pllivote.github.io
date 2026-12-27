@@ -215,7 +215,7 @@ function render(){
  const list=all().sort((a,b)=>endOf(a)-endOf(b)||rank(a)-rank(b)),q=$('q').value.trim().toLowerCase();
  const scope=list,hmaOn=list.some(v=>isHma(v)&&phase(v)==='now');
  if(S.kind==='hma'&&!hmaOn&&list.length)S.kind='';
- const f=scope.filter(v=>(!S.who.length||(v.who||[]).some(w=>S.who.includes(w)))&&(!S.app||(v.links||[]).some(l=>l.app===S.app))&&(!q||(name(v)+' '+v.title).toLowerCase().includes(q)));
+ const f=scope.filter(v=>(!S.who.length||(v.who||[]).some(w=>S.who.includes(w)))&&(!S.app||(v.links||[]).some(l=>l.app===S.app))&&(!q||(name(v)+' '+v.title+(v.links||[]).map(l=>' '+l.app+' '+nm(l.app)).join('')).toLowerCase().includes(q)));
  const g={now:[],soon:[],end:[]};f.forEach(v=>g[phase(v)].push(v));
  g.soon.sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
  if(S.left)g.now=g.now.filter(v=>S.done[v.id]!==dayOf(v));
