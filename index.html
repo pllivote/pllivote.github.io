@@ -33,7 +33,7 @@ button,.go{min-height:44px;cursor:pointer;border-radius:10px}
 header.w{padding-top:16px}.bar{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-bottom:8px}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}.lang button{min-height:38px;padding:0 11px;border:0;border-radius:0;background:none;font-size:14px;font-weight:600;color:var(--sub)}.lang [aria-pressed=true]{background:var(--soft);color:var(--pur)}
 html:lang(ja){--f:.89}.lang{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}html:lang(ja) #app{font-size:14px}html:lang(ja) #q::placeholder{font-size:14px}
-html:lang(zh){--f:.94}:lang(zh-Hant) body{font-family:"PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;word-break:normal}:lang(zh-Hans) body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;word-break:normal}@media(max-width:400px){.lang button{padding:0 8px}}
+html:lang(zh){--f:.94}:lang(zh-Hant) body{font-family:"Noto Sans TC Variable","PingFang TC","PingFang HK","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;word-break:normal}:lang(zh-Hans) body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;word-break:normal}@media(max-width:400px){.lang button{padding:0 8px}}
 :lang(ja) body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;word-break:normal}
 .brand{display:flex;align-items:center;gap:8px;font-size:max(12px,calc(22px*var(--f,1)));line-height:calc(22px*1.5);font-weight:800}.brand span{color:var(--pur)}
 .hero{position:relative;overflow:hidden;border-radius:24px;min-height:172px;padding:32px 38px;color:#1f1d36;background:linear-gradient(100deg,#dfeaff,#e0dafe 62%,#ffdff0)}
@@ -239,7 +239,7 @@ function render(){
 }
 const mark=()=>today()+all().map(v=>dayOf(v)+phase(v)+urgent(v)+endOf(v)).join();
 setInterval(()=>{if(mark()!==sig)return render();const m={};all().forEach(v=>m[v.id]=v);document.querySelectorAll('.live .v').forEach(e=>{const v=m[e.dataset.id];if(v&&!v.noend)e.querySelector('.lf').textContent=left(endOf(v)-Date.now())})},15000);
-const setLang=l=>{lang=l;document.documentElement.lang=l;document.title=J('플레이브 투표 모아보기','PLAVE 投票まとめ','PLAVE Vote Tracker','PLAVE 投票總整理');$('q').placeholder=J('검색','検索','Search','搜尋');
+const setLang=l=>{lang=l;if(l==='zh-Hant'&&!$('tcf')&&matchMedia('(hover:hover) and (pointer:fine)').matches)document.head.append(Object.assign(document.createElement('link'),{id:'tcf',rel:'stylesheet',href:'https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-tc@6.0.0/index.css'}));document.documentElement.lang=l;document.title=J('플레이브 투표 모아보기','PLAVE 投票まとめ','PLAVE Vote Tracker','PLAVE 投票總整理');$('q').placeholder=J('검색','検索','Search','搜尋');
  document.querySelectorAll('[data-ja]').forEach(e=>{e.dataset.ko??=e.innerHTML;e.innerHTML=Z()?zh(e.dataset.zh??e.dataset.en):e.dataset[l]});
  $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  $('who').innerHTML=['',...WHO].map((w,i)=>`<label><input type="checkbox" id="w${i}" value="${w}">${w?nm(w):J('전체','全','All','全部')}</label>`).join('')};
