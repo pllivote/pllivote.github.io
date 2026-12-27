@@ -1,0 +1,25 @@
+{
+ "name": "PLAVE 投票",
+ "short_name": "PLAVE 投票",
+ "display": "browser",
+ "background_color": "#f6f6fd",
+ "theme_color": "#f6f6fd",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-mask-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
