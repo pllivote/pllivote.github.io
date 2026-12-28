@@ -18,8 +18,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f6fd,#14132a);--card:light-dark(#fff,#201f3d);--ink:light-dark(#1f1d36,#f1f0ff);--sub:light-dark(#5f5d78,#b3b0d3);--line:light-dark(#e4e3f1,#35335c);--pur:light-dark(#5b34d6,#b9a5ff);--soft:light-dark(#eeeafd,#342e66);--red:light-dark(#d9002b,#ff7a8d);--redbg:light-dark(#fff1f3,#3c1a35)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#f6f6fd;--card:#fff;--ink:#1f1d36;--sub:#5f5d78;--line:#e4e3f1;--pur:#5b34d6;--soft:#eeeafd;--red:#d9002b;--redbg:#fff1f3}
+@media(prefers-color-scheme:dark){:root{--bg:#14132a;--card:#201f3d;--ink:#f1f0ff;--sub:#b3b0d3;--line:#35335c;--pur:#b9a5ff;--soft:#342e66;--red:#ff7a8d;--redbg:#3c1a35}}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f6fd;--card:#fff;--ink:#1f1d36;--sub:#5f5d78;--line:#e4e3f1;--pur:#5b34d6;--soft:#eeeafd;--red:#d9002b;--redbg:#fff1f3}:root[data-theme=dark]{color-scheme:dark;--bg:#14132a;--card:#201f3d;--ink:#f1f0ff;--sub:#b3b0d3;--line:#35335c;--pur:#b9a5ff;--soft:#342e66;--red:#ff7a8d;--redbg:#3c1a35}
+dialog:not([open]){display:none}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px*var(--f,1))/24px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 .w{max-width:942px;margin:auto;padding-inline:16px}
@@ -61,7 +63,7 @@ h1{font-size:calc(clamp(26px,5vw,34px)*var(--f,1));line-height:calc(clamp(26px,5
 .kind.four{grid-template-columns:2fr 4fr 4fr 2fr}.kind i{font-style:normal}.kind u{text-decoration:none;text-transform:lowercase}@media(max-width:620px){.kind u{text-transform:none}}.kind button b{color:var(--pur)}.kind [aria-pressed=true]{background:#5f38dc;border-color:#5f38dc;color:#fff}.kind [aria-pressed=true] b{color:#fff}
 .who{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px}
 .who label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:max(12px,calc(15px*var(--f,1)));line-height:calc(15px*1.5);font-weight:600;cursor:pointer}
-.who label:has(:checked){background:var(--soft);border-color:#7a5cf0;color:var(--pur)}
+.who label.on{background:var(--soft);border-color:#7a5cf0;color:var(--pur)}
 .tools{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;padding-block:10px 20px}
 select,input:not([type=checkbox]){min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 14px;width:100%;font-size:16px}
 label.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:max(12px,calc(14px*var(--f,1)));line-height:calc(14px*1.5);cursor:pointer}
@@ -77,7 +79,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:#5f38dc;flex:none}
 section{display:grid;gap:12px}
 .v{display:grid;grid-template-columns:48px minmax(0,1fr) 168px 124px;gap:0 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 22px;box-shadow:0 2px 8px #2b226010}
 @media(min-width:761px){html:lang(en) .v{grid-template-columns:48px minmax(0,1fr) 180px 124px}html:lang(en) .live .v{grid-template-columns:48px minmax(0,1fr) 116px 124px}html:lang(ja) .v,html:lang(zh) .v{grid-template-columns:48px minmax(0,1fr) 126px 124px}}
-@media(max-width:350px){#apps a.long b{font-size:10px}.v .links .go{min-width:104px}.v:has(.many) .links .go{min-width:0}.v .m label{gap:5px;font-size:13px}}
+@media(max-width:350px){#apps a.long b{font-size:10px}.v .links .go{min-width:104px}.v.mny .links .go{min-width:0}.v .m label{gap:5px;font-size:13px}}
 .v .ics{grid-area:1/1/3/2}.v .m{grid-area:2/2/3/3}.v .t{grid-area:1/3/3/4}.v .links{grid-area:1/4/3/5}.ics{align-self:center;display:grid;gap:4px}
 .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:#fff;font-weight:800;font-size:18px;letter-spacing:-.5px}
 .ics.many{width:48px;grid-template-columns:1fr 1fr}.many .ic{width:22px;height:22px;border-radius:7px;font-size:10px}
@@ -98,8 +100,8 @@ html:lang(en) .v h3{font-size:17px}html:lang(en) .t b{font-size:15px}html:lang(e
 .v .m{grid-area:3/1/4/3;margin:0;gap:0 6px}.v .links{grid-area:3/3/4/4}.v .go{min-width:132px}
 .ic{width:40px;height:40px;border-radius:12px;font-size:16px}.ics.many{width:40px}.many .ic{width:18px;height:18px;border-radius:6px;font-size:8px}
 .v h3{font-size:max(12px,calc(17px*var(--f,1)));line-height:calc(17px*1.35)}.ap{font-size:max(12px,calc(13px*var(--f,1)));line-height:calc(13px*1.5)}.t b{font-size:max(12px,calc(15px*var(--f,1)));line-height:calc(15px*1.5)}
-.v:has(.many) .ap{display:none}.v:has(.many) .t{grid-area:2/3/3/4;display:block;text-align:right}.v:has(.many) .m{grid-area:2/1/3/3}
-.v:has(.many) .links{grid-area:3/1/4/4;grid-auto-flow:column;grid-auto-columns:1fr}.v:has(.many) .go{min-width:0;padding:8px 4px}
+.v.mny .ap{display:none}.v.mny .t{grid-area:2/3/3/4;display:block;text-align:right}.v.mny .m{grid-area:2/1/3/3}
+.v.mny .links{grid-area:3/1/4/4;grid-auto-flow:column;grid-auto-columns:1fr}.v.mny .go{min-width:0;padding:8px 4px}
 }
 </style>
 <div id="kDaily"><div class="hd"><h2><span data-ja="毎日する投票" data-en="Daily votes" data-zh="每日投票">매일 하는 투표</span> <span id="dayn"></span></h2><span class="sub" data-ja="締切が近い順・日本時間" data-en="Soonest first · local time" data-zh="依截止時間排序・當地時間">마감 빠른 순 · 한국시간</span></div><section id="daily" class="live"></section></div>
@@ -118,7 +120,7 @@ footer{padding-block:32px 48px}
 <footer class="sub"><p id="upd"></p><p data-ja="PLLIが作った非公式ページです" data-en="Unofficial page made by a PLLI" data-zh="PLLI 製作的非官方頁面">PLLI가 만든 비공식 페이지입니다</p><p>E-mail : <a href="mailto:voteplli@gmail.com" style="color:inherit">voteplli@gmail.com</a></p></footer>
 </main>
 <style>
-dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:92dvh;overflow:auto;padding:20px}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:92vh;max-height:92dvh;overflow:auto;padding:20px}
 dialog::backdrop{background:#070a20aa}
 dialog form{display:grid;gap:12px}dialog form>label:not(.ck){display:grid;gap:4px;font-size:max(12px,calc(14px*var(--f,1)));line-height:calc(14px*1.5)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{font-size:max(12px,calc(14px*var(--f,1)));line-height:calc(14px*1.5)}.lk{display:grid;grid-template-columns:2fr 3fr;gap:8px}
@@ -142,7 +144,7 @@ dialog{padding:16px}.act{position:sticky;bottom:-16px;margin:0 -16px -16px;paddi
 .kind{padding-block:8px 6px}.kind button{min-height:40px;padding:2px 4px;font-size:max(12px,calc(14px*var(--f,1)));line-height:calc(14px*1.5);white-space:nowrap}
 .who{display:flex;flex-wrap:nowrap;gap:4px}.who label{flex:1 1 auto;min-height:40px;padding:0 2px;font-size:max(12px,calc(13px*var(--f,1)));line-height:calc(13px*1.5);letter-spacing:-.3px;position:relative}
 .who input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.who label:has(:checked){background:#5f38dc;border-color:#5f38dc;color:#fff}.who label:has(:focus-visible){outline:3px solid #7a5cf0;outline-offset:2px}
+.who label.on{background:#5f38dc;border-color:#5f38dc;color:#fff}.who label:has(:focus-visible){outline:3px solid #7a5cf0;outline-offset:2px}
 .tools select,.tools #q,.tools .ck{min-height:40px}
 }
 @media(max-width:620px){.kind.four{grid-template-columns:minmax(0,20fr) minmax(0,28fr) minmax(0,29fr) minmax(0,25fr)}.kind.four button{padding-inline:2px}}
@@ -158,127 +160,348 @@ dialog{padding:16px}.act{position:sticky;bottom:-16px;margin:0 -16px -16px;paddi
 <p id="ferr" role="alert" style="color:var(--red)"></p>
 <div class="act"><button class="solid">저장</button><button type="button" class="ghost" id="cancel">취소</button><button type="button" class="ghost" id="del">삭제</button></div></form></dialog>
 <script>
+var _a, _b, _c;
 {
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const DAY=864e5,WHO=['플레이브','예준','노아','밤비','은호','하민'];
-let lang='ko';
-// Chinese is written once, in Traditional; the Simplified edition is converted character by character with this table (from OpenCC, Apache-2.0)
-const HT='丟並乾亂亙亞佇佈佔併來侖侶侷係俠倀倆倉個們倖倫偉側偵偽傑傖傘備傢傭傯傳債傷傾僅僑僕僥僱價儀儂億儈儉儐儔儕儘償優儲儷儸儻儼兇兌兒兗內兩冊冑冪凍凜凱別刪則剋剎剛剝剴創剷劃劇劉劊劍劑勁動務勛勝勞勢勳勵勸勻匯匱區協卹卻厭厲參叢吒吳吶呂員唸問啞啟喚喪喫喬單喲嗆嗇嗎嗚嗶嘆嘍嘔嘖嘗嘩嘮嘯嘰噓噥噯噴噸噹嚀嚇嚐嚕嚥嚨嚮嚴嚶囀囁囂囈囉囌囑囪國圍園圓圖團執堅堊堝堯報場塊塋塒塗塚塢塵塹墊墜墮墳墾壇壎壓壘壙壞壟壢壩壯壺壽夠夢夥夾奐奧奩奪奮妝姍姦娛婁婦媧媼媽嫗嫵嫻嬈嬋嬌嬤嬪嬰嬸孃孫學孿宮寢實寧審寫寬寵寶將專尋對導尷屆屍屜屢層屨屬岡峴島峽崑崗崙崢嵐嶄嶇嶔嶸嶺嶼嶽巒巔巖帥師帳帶幀幃幗幟幣幫幹幾庫廁廂廄廈廚廝廟廠廢廣廬廳弒弔張強彆彈彌彎彙彥彫彿後徑從徠復徵徹恆恥悅悵悶悽惡惱惻愛愜愴愷愾慄態慍慘慚慟慣慫慮慶慼慾憂憊憐憑憚憤憫憮憲憶懇應懍懣懲懶懷懸懺懼懾戀戰戲戶拋挾捨捫捱捲掃掄掙掛採揀揚換揮損搖搗搶摑摟摯摺摻撈撐撓撥撫撲撳撻撾撿擁擄擇擊擋擔據擠擬擰擱擲擴擷擺擻擾攆攏攔攙攜攝攣攤攪攬敗敘敵數斂斃斕斬斷於昇時晉晝暈暉暘暢暫曄曆曇曉曖曠曬書會朧朮東枴柵桿梔條梟棄棗棟棧棲楊楓楨業極榦榮構槍槓槨槳樁樂樅樑樓標樞樣樸樹樺橈橋機橢橫檔檜檢檣檮檯檳檸檻櫃櫓櫚櫛櫝櫥櫬櫻欄權欖欽歎歐歟歡歲歷歸歿殘殤殮殯殲殺殼毀毆氈氣氫氬氳氾汎汙決沒沖況洩洶浹涇涼淒淚淨淪淵淺渙減渦測渾湊湧湯準溝溫溼滄滅滌滬滯滲滷滾滿漁漢漣漬漲漸漿潑潔潛潤潯潰澀澆澗澠澤澦澱濁濃濕濘濛濟濤濫濰濱濺濾瀆瀉瀋瀏瀕瀘瀝瀟瀨瀰瀲瀾灑灘灣灤災為烏無煉煙煥煩煬熒熱熾燈燉燒燙燜營燦燬燭燴燻燼燾爍爐爛爭爺爾牆牘牽犖犛犢犧狀狹狽猙猶獄獅獎獨獰獲獵獷獸獺獻玀現琺琿瑣瑤瑩瑪璣璦環璽璿瓊瓏瓔瓚甌甕產甦畝畢畫異當疇疊痙痠瘋瘍瘓瘡瘧瘺療癆癒癘癟癡癢癥癩癬癮癱癲發皚皰皺盃盜盞盡監盤盧盪眾睏睜睞瞞瞼矇矓矚矯硃硯碩確碼磚磧磯礎礙礦礪礫礬祕祿禍禎禦禪禮禱禿秈稅稈稜稟種稱穀穌積穎穠穡穢穩穫窩窪窮窯窺竄竅竇竊競筆筍筧箇箋箏節範築篠篤篩簍簑簞簡簣簫簽簾籃籌籟籠籤籬籮籲粵糝糞糧糰糾紀紂約紅紆紇紉紋納紐純紕紗紙級紛紜紡紮細紱紲紳紹紼絀終絃組絆結絕絛絞絡絢給絨絰統絲絳絹綁綏綑經綜綞綠綢綬維綰綱網綴綵綸綺綻綽綾綿緇緊緒緘緙線緝緞締緣編緩緬緯緲練緹緻縈縉縊縐縑縛縝縞縣縫縮縱縲縴縵縷縹總績繃繅繆繒織繕繚繞繡繩繪繫繭繳繹繼繽續纏纓纔纖纜缽罈罌罰罵罷羅羈羋羨義羶習翹聖聞聯聰聲聳聶職聽聾肅脅脈脣脩脫脹腎腦腫腳腸膚膠膩膽膾膿臉臍臏臘臚臟臢臥臨臺與興舉舊艙艦艱艷芻苧茲荊莊莖莢莧華菴菸萇萊萬萵葉葦葷蒐蒞蒼蓀蓆蓋蓮蔔蔣蔥蔭蕩蕪蕭薊薑薔薦薩薹薺藍藝藥藪藹藺蘆蘇蘊蘋蘚蘭蘿處虛虜號虧蛻蜆蝕蝦蝨蝸螞螢螻蟈蟬蟯蟲蟻蠅蠍蠔蠟蠣蠱蠶蠻術衛衝袞裊補裝裡製複褲褸褻襖襠襤襪襬襯襲見規覓視覦親覬覲覺覽觀觴觸訂訃計訊訌討訐訓訕訖託記訛訝訟訢訣訥訪設許訴訶診註証詁詆詐詔評詖詛詞詠詢詣試詩詫詬詭詮詰話該詳詼誅誇誌認誑誕誘誚語誠誡誣誤誥誦誨說誰課誶誹誼調諂諄談諉請諍諒論諛諜諦諧諫諭諮諱諳諶諷諸諺諼諾謀謁謂謄謊謎謐謗謙講謝謠謨謫謬謹譁證譎譏識譙譚譜譟譫譯議譴護譽讀變讒讓讖讚讜豈豎豐豔豬貓貝貞負財貢貧貨販貪貫責貯貲貳貴貶買貸費貼貽貿賀賁賂賃賄賅資賈賊賑賒賓賜賞賠賡賢賣賤賦質賬賭賴賺賻購賽贅贈贊贍贏贓贖贗贛趕趙趨跡踐踴蹕蹟蹣蹤蹺躂躉躊躋躍躑躓躡躪軀車軋軌軍軒軔軛軟軸軻軼軾較載輊輒輓輔輕輛輜輝輞輟輥輦輩輪輯輳輸輻輾輿轂轄轅轉轍轎轔轟轡辦辭辮辯農迴逕這連週進遊運過達違遙遜遞遠適遲遷選遺遼邁還邇邊邏邐郵鄉鄒鄧鄭鄰鄴酈醃醜醞醣醫醬醱釀釁釅釋釐釗釘釙針釣釦釧釩釵鈉鈍鈐鈑鈔鈕鈞鈣鈴鈷鈸鈹鈽鈾鈿鉀鉅鉉鉋鉍鉑鉗鉚鉛鉤鉸鉻銀銅銑銓銖銘銜銨銬銳銷銻銼鋁鋅鋇鋒鋤鋪鋰鋸鋼錄錐錕錘錙錚錠錡錢錦錨錫錮錯錳錶鍊鍋鍍鍔鍚鍛鍥鍬鍰鍵鍾鎂鎊鎔鎖鎘鎚鎢鎬鎮鎰鎳鏃鏈鏍鏑鏗鏘鏜鏝鏟鏡鏢鏤鏨鏽鐃鐘鐫鐮鐲鐳鐵鐸鐺鑄鑑鑒鑠鑣鑰鑲鑷鑼鑽鑾鑿長門閂閃閉開閎閏閑閒間閔閘閡閣閤閥閨閩閭閱閻闆闈闊闋闌闐闔闕闖關闡闢陘陝陞陣陰陳陸陽隊階隕際隨險隱隴隸隻雋雖雙雛雜雞離難雲電霑霧霽靂靄靈靜靦靨鞏鞦韁韃韆韉韋韌韓韜韻響頁頂頃項順須頊頌預頑頒頓頗領頜頡頤頭頰頷頸頹頻顆題額顎顏顓願顛類顥顧顫顯顰顱風颯颱颳颶颺颼飄飛飢飩飪飭飯飲飴飼飽飾餃餅餉養餌餒餓餘餚餛餞餡館餵餾餿饅饉饑饒饗饜饞馬馭馮馱馳馴駁駐駑駒駕駙駛駝駟駢駭駱駿騁騎騖騙騫騰騷騾驀驃驅驍驕驗驚驛驟驢驥驪骯髏髒體髖髮鬆鬍鬚鬢鬥鬧鬨鬱魎魘魚魯魷鮑鮪鮫鮭鮮鯀鯉鯊鯖鯛鯧鯨鯽鰍鰓鰥鰭鰱鰻鰾鱉鱔鱖鱗鱟鱷鱸鳥鳩鳳鳴鳶鴆鴉鴒鴕鴛鴣鴦鴨鴻鴿鵑鵝鵠鵡鵪鵬鵲鶉鶯鶴鷂鷓鷗鷥鷹鷺鸚鸛鸞鹵鹹鹼鹽麗麥麩麴麵麼黃黌點黨黴黷鼕鼴齊齋齒齜齟齡齣齦齧齪齬齲齷龍龐龔龜',HS='丢并干乱亘亚伫布占并来仑侣局系侠伥俩仓个们幸伦伟侧侦伪杰伧伞备家佣偬传债伤倾仅侨仆侥雇价仪侬亿侩俭傧俦侪尽偿优储俪㑩傥俨凶兑儿兖内两册胄幂冻凛凯别删则克刹刚剥剀创铲划剧刘刽剑剂劲动务勋胜劳势勋励劝匀汇匮区协恤却厌厉参丛咤吴呐吕员念问哑启唤丧吃乔单哟呛啬吗呜哔叹喽呕啧尝哗唠啸叽嘘哝嗳喷吨当咛吓尝噜咽咙向严嘤啭嗫嚣呓啰苏嘱囱国围园圆图团执坚垩埚尧报场块茔埘涂冢坞尘堑垫坠堕坟垦坛埙压垒圹坏垄坜坝壮壶寿够梦伙夹奂奥奁夺奋妆姗奸娱娄妇娲媪妈妪妩娴娆婵娇嬷嫔婴婶娘孙学孪宫寝实宁审写宽宠宝将专寻对导尴届尸屉屡层屦属冈岘岛峡昆岗仑峥岚崭岖嵚嵘岭屿岳峦巅岩帅师帐带帧帏帼帜币帮干几库厕厢厩厦厨厮庙厂废广庐厅弑吊张强别弹弥弯汇彦雕佛后径从徕复征彻恒耻悦怅闷凄恶恼恻爱惬怆恺忾栗态愠惨惭恸惯怂虑庆戚欲忧惫怜凭惮愤悯怃宪忆恳应懔懑惩懒怀悬忏惧慑恋战戏户抛挟舍扪挨卷扫抡挣挂采拣扬换挥损摇捣抢掴搂挚折掺捞撑挠拨抚扑揿挞挝捡拥掳择击挡担据挤拟拧搁掷扩撷摆擞扰撵拢拦搀携摄挛摊搅揽败叙敌数敛毙斓斩断于升时晋昼晕晖旸畅暂晔历昙晓暧旷晒书会胧术东拐栅杆栀条枭弃枣栋栈栖杨枫桢业极干荣构枪杠椁桨桩乐枞梁楼标枢样朴树桦桡桥机椭横档桧检樯梼台槟柠槛柜橹榈栉椟橱榇樱栏权榄钦叹欧欤欢岁历归殁残殇殓殡歼杀壳毁殴毡气氢氩氲泛泛污决没冲况泄汹浃泾凉凄泪净沦渊浅涣减涡测浑凑涌汤准沟温湿沧灭涤沪滞渗卤滚满渔汉涟渍涨渐浆泼洁潜润浔溃涩浇涧渑泽滪淀浊浓湿泞蒙济涛滥潍滨溅滤渎泻沈浏濒泸沥潇濑弥潋澜洒滩湾滦灾为乌无炼烟焕烦炀荧热炽灯炖烧烫焖营灿毁烛烩熏烬焘烁炉烂争爷尔墙牍牵荦牦犊牺状狭狈狰犹狱狮奖独狞获猎犷兽獭献猡现珐珲琐瑶莹玛玑瑷环玺璇琼珑璎瓒瓯瓮产苏亩毕画异当畴叠痉酸疯疡痪疮疟瘘疗痨愈疠瘪痴痒症癞癣瘾瘫癫发皑疱皱杯盗盏尽监盘卢荡众困睁睐瞒睑蒙眬瞩矫朱砚硕确码砖碛矶础碍矿砺砾矾秘禄祸祯御禅礼祷秃籼税秆棱禀种称谷稣积颖秾穑秽稳获窝洼穷窑窥窜窍窦窃竞笔笋笕个笺筝节范筑筿笃筛篓蓑箪简篑箫签帘篮筹籁笼签篱箩吁粤糁粪粮团纠纪纣约红纡纥纫纹纳纽纯纰纱纸级纷纭纺扎细绂绁绅绍绋绌终弦组绊结绝绦绞络绚给绒绖统丝绛绢绑绥捆经综缍绿绸绶维绾纲网缀彩纶绮绽绰绫绵缁紧绪缄缂线缉缎缔缘编缓缅纬缈练缇致萦缙缢绉缣缚缜缟县缝缩纵缧纤缦缕缥总绩绷缫缪缯织缮缭绕绣绳绘系茧缴绎继缤续缠缨才纤缆钵坛罂罚骂罢罗羁芈羡义膻习翘圣闻联聪声耸聂职听聋肃胁脉唇修脱胀肾脑肿脚肠肤胶腻胆脍脓脸脐膑腊胪脏臜卧临台与兴举旧舱舰艰艳刍苎兹荆庄茎荚苋华庵烟苌莱万莴叶苇荤搜莅苍荪席盖莲卜蒋葱荫荡芜萧蓟姜蔷荐萨苔荠蓝艺药薮蔼蔺芦苏蕴苹藓兰萝处虚虏号亏蜕蚬蚀虾虱蜗蚂萤蝼蝈蝉蛲虫蚁蝇蝎蚝蜡蛎蛊蚕蛮术卫冲衮袅补装里制复裤褛亵袄裆褴袜摆衬袭见规觅视觎亲觊觐觉览观觞触订讣计讯讧讨讦训讪讫托记讹讶讼䜣诀讷访设许诉诃诊注证诂诋诈诏评诐诅词咏询诣试诗诧诟诡诠诘话该详诙诛夸志认诳诞诱诮语诚诫诬误诰诵诲说谁课谇诽谊调谄谆谈诿请诤谅论谀谍谛谐谏谕咨讳谙谌讽诸谚谖诺谋谒谓誊谎谜谧谤谦讲谢谣谟谪谬谨哗证谲讥识谯谭谱噪谵译议谴护誉读变谗让谶赞谠岂竖丰艳猪猫贝贞负财贡贫货贩贪贯责贮赀贰贵贬买贷费贴贻贸贺贲赂赁贿赅资贾贼赈赊宾赐赏赔赓贤卖贱赋质账赌赖赚赙购赛赘赠赞赡赢赃赎赝赣赶赵趋迹践踊跸迹蹒踪跷跶趸踌跻跃踯踬蹑躏躯车轧轨军轩轫轭软轴轲轶轼较载轾辄挽辅轻辆辎辉辋辍辊辇辈轮辑辏输辐辗舆毂辖辕转辙轿辚轰辔办辞辫辩农回迳这连周进游运过达违遥逊递远适迟迁选遗辽迈还迩边逻逦邮乡邹邓郑邻邺郦腌丑酝糖医酱酦酿衅酽释厘钊钉钋针钓扣钏钒钗钠钝钤钣钞钮钧钙铃钴钹铍钸铀钿钾巨铉铇铋铂钳铆铅钩铰铬银铜铣铨铢铭衔铵铐锐销锑锉铝锌钡锋锄铺锂锯钢录锥锟锤锱铮锭锜钱锦锚锡锢错锰表炼锅镀锷钖锻锲锹锾键钟镁镑镕锁镉锤钨镐镇镒镍镞链镙镝铿锵镗镘铲镜镖镂錾锈铙钟镌镰镯镭铁铎铛铸鉴鉴铄镳钥镶镊锣钻銮凿长门闩闪闭开闳闰闲闲间闵闸阂阁合阀闺闽闾阅阎板闱阔阕阑阗阖阙闯关阐辟陉陕升阵阴陈陆阳队阶陨际随险隐陇隶只隽虽双雏杂鸡离难云电沾雾霁雳霭灵静腼靥巩秋缰鞑千鞯韦韧韩韬韵响页顶顷项顺须顼颂预顽颁顿颇领颌颉颐头颊颔颈颓频颗题额颚颜颛愿颠类颢顾颤显颦颅风飒台刮飓飏飕飘飞饥饨饪饬饭饮饴饲饱饰饺饼饷养饵馁饿余肴馄饯馅馆喂馏馊馒馑饥饶飨餍馋马驭冯驮驰驯驳驻驽驹驾驸驶驼驷骈骇骆骏骋骑骛骗骞腾骚骡蓦骠驱骁骄验惊驿骤驴骥骊肮髅脏体髋发松胡须鬓斗闹哄郁魉魇鱼鲁鱿鲍鲔鲛鲑鲜鲧鲤鲨鲭鲷鲳鲸鲫鳅鳃鳏鳍鲢鳗鳔鳖鳝鳜鳞鲎鳄鲈鸟鸠凤鸣鸢鸩鸦鸰鸵鸳鸪鸯鸭鸿鸽鹃鹅鹄鹉鹌鹏鹊鹑莺鹤鹞鹧鸥鸶鹰鹭鹦鹳鸾卤咸碱盐丽麦麸曲面么黄黉点党霉黩冬鼹齐斋齿龇龃龄出龈啮龊龉龋龌龙庞龚龟',H=new Map([...HT].map((c,i)=>[c,HS[i]]));
-const Z=()=>lang.startsWith('zh'),zh=s=>lang==='zh-Hans'&&typeof s==='string'?s.replace(/[\u4e00-\u9fff]/g,c=>H.get(c)||c).replace(/总整理|串流播放|捷径|搜寻|依截止/g,w=>({总整理:'汇总',串流播放:'播放量',捷径:'快捷入口',搜寻:'搜索',依截止:'按截止'})[w]):s;
-const J=(k,j,e,z)=>lang==='ja'?j:lang==='en'?e:Z()?zh(z??e):k; // every string built by the script is J(Korean, Japanese, English, Traditional Chinese); without the last one Chinese shows the English
-const EN={'플레이브':'PLAVE','예준':'Yejun','노아':'Noah','밤비':'Bamby','은호':'Eunho','하민':'Hamin'};
-const JA={'플레이브':'PLAVE','예준':'Yejun','노아':'Noah','밤비':'Bamby','은호':'Eunho','하민':'Hamin','후즈팬':'Whosfan','엠넷플러스':'Mnet Plus','쿠궁':'coogoong','뮤빗':'Mubeat','최애돌':'CHOEAEDOL','팬플러스':'FANPLUS','포도알':'PODOAL','upick':'UPICK','higher':'HIGHER','아이돌픽':'IDOLPICK','벅스':'Bugs','아이도키':'Idoki','팬앤스타':'FAN N STAR','멜론':'Melon','아이돌챔프':'IDOLCHAMP','마이원픽':'MY1PICK'};
-const nm=x=>x==='USEN 推し活リクエスト'?J('USEN 推しリク','USEN 推しリク','USEN Oshi-Riku','USEN 推しリク'):J(x,JA[x],EN[x]||JA[x])||x;
-const ua=navigator.userAgent,OS=/Android/i.test(ua)?'android':/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':'web';
-// name: [web page, App Store id, Google Play package]; a missing id or package falls back to a store search
-const STORE={'후즈팬':['https://whosfan.com/',1473903262,'','Whosfan'],'엠넷플러스':['https://www.mnetplus.world/',6443405421,'','Mnet Plus'],'쿠궁':['https://open.coogoong.com',1641638840,'','coogoong'],'뮤빗':['',1320789688,'com.vlending.apps.mubeat','Mubeat'],'muniverse':['https://www.muniverse.io/votes',6749677921,'com.tnk.muniverse','MUNIVERSE'],'최애돌':['https://www.myloveidol.com/?locale=ko',1131995698,'net.ib.mn','최애돌'],'팬플러스':['https://fanplus.co.kr/votes',1448805815,'com.photocard.allstar','팬플러스'],'포도알':['https://podoal.io/',1578068536,'kr.fanbridge.podoal','포도알 PODOAL'],'upick':['',6443780271,'','UPICK 유픽'],'higher':['https://higher.fan/',1672001935,'com.dalcomsoft.mysu.a','HIGHER'],'아이돌픽':['https://idolpick.donga.com/',1461429755,'com.donga.idolpick','아이돌픽'],'벅스':['https://music.bugs.co.kr/',348555322,'com.neowiz.android.bugs','벅스'],'USEN 推し活リクエスト':['https://usen.oshireq.com/'],'아이도키':['',6472414365,'app.idoki.client','아이도키'],'팬앤스타':['https://fannstar.tf.co.kr/rank',1201049037,'kr.co.tf.starwars','팬앤스타'],'멜론':['https://www.melon.com/melonaward/weekAward.htm',415597317,'com.iloen.melon','멜론'],'아이돌챔프':['',1185735018,'com.nwz.ichampclient','아이돌챔프'],'마이원픽':['https://www.my1pick.com/',1496135213,'com.my1pick.android','마이원픽'],'JK Fandom':['https://jk-fandom-app.go.link/8F2ZY'],'LiNC':['',6467824343,'io.stayge.youmeonapp','LiNC'],'Only Hits':['https://onlyhitsradio.net/ko/vote/kpop']};
-const storeUrl=([web,id,pkg,q],os)=>!q?web:os==='ios'?(id?'https://apps.apple.com/app/id'+id:'https://apps.apple.com/kr/iphone/search?term='+encodeURIComponent(q)):os==='android'||!web?(pkg?'https://play.google.com/store/apps/details?id='+pkg:'https://play.google.com/store/search?c=apps&q='+encodeURIComponent(q)):web;
-// app tiles open the place to collect free votes where a link is known: name -> url, or [ko, ja, en]; GETWEB ones work on a PC too, the others only in the phone apps
-const GET={'후즈팬':'https://whosfan.com/contents/6b17bb53b2143522fe08e525','아이도키':'https://idoki.chottu.link/rFKFUK','JK Fandom':'https://jk-fandom-app.go.link/8F2ZY'},GETWEB={'팬앤스타':'https://fannstar.tf.co.kr/mission','벅스':'https://favorite.bugs.co.kr/heartchargingstation','아이돌픽':'https://idolpick.donga.com/point/charge.php'};
-const tile=a=>{if(a==='팬앤스타'&&lang!=='ko'&&OS!=='web')return APPS[a]; /* its jp/en/cn addresses do not open the app */const g=GETWEB[a]||/^(ios|android)$/.test(OS)&&GET[a];return loc(Array.isArray(g)?J(...g):g||APPS[a])};
-const APPS=Object.fromEntries(Object.entries(STORE).map(([n,s])=>[n,storeUrl(s,OS)]));
-const IC={'후즈팬':['W','#38a5ea','#3563dc'],'엠넷플러스':['M+','#ff4fae','#d9127c'],'쿠궁':['C','#22b8f0','#1787d8'],'뮤빗':['mb','#8a5cf6','#5a2fd0'],'muniverse':['mu','#1fae82','#0c7a63'],'최애돌':['♥','#ff6b6b','#e0384f'],'팬플러스':['+','#ff7a70','#e8453f'],'포도알':['P','#a35be8','#6f2fc0'],'upick':['UP','#5575ff','#2f45d0'],'higher':['H','#4a4a62','#1d1d2c'],'아이돌픽':['ip','#7a57ea','#4a30b8'],'벅스':['B','#ff6038','#d93a14'],'USEN 推し活リクエスト':['U','#2f3658','#171c34'],'아이도키':['id','#ff7fb4','#d94488'],'팬앤스타':['F★','#ff6b97','#d8376b'],'멜론':['M','#24b04a','#128234'],'아이돌챔프':['IC','#ffab2e','#c96a00'],'마이원픽':['1P','#f0329f','#b80f73'],'JK Fandom':['JK','#8f4dff','#5a1fd0'],'LiNC':['Li','#22b8a6','#0c7f86'],'Only Hits':['OH','#e0218a','#8f0f56']};
-const ic=a=>{const c=IC[a]||[String(a).slice(0,2),'#7a57ea','#4a30b8'];return `<i class="ic" aria-hidden="true" style="font-style:normal;background:linear-gradient(135deg,${c[1]},${c[2]})">${esc(c[0])}</i>`};
-// sites with their own Japanese and English pages: open the one for the chosen language
-const loc=u=>lang==='ko'?u:u.replace(/^https:\/\/onlyhitsradio\.net\/ko\//,'https://onlyhitsradio.net/'+J('','ja','en')+'/').replace(/^https:\/\/fannstar\.tf\.co\.kr/,'https://'+J('','jp','en','cn')+'.fannstar.tf.co.kr').replace(/^(https:\/\/www\.myloveidol\.com\/.*locale=)ko/,'$1'+J('','ja','en',lang==='zh-Hans'?'zh-cn':'zh-tw')).replace(/^https:\/\/fsn-app\.my1pick\.com\/app\/link\/[^#]*\?(?!.*lang=)[^#]*/,m=>m+'&lang='+J('','ja','en',lang==='zh-Hans'?'zh-cn':'zh-tw')).replace(/^https:\/\/fanplus\.co\.kr\/votes/,'https://fanplus.co.kr/'+J('','ja-JP','en-US',lang==='zh-Hans'?'zh-CN':'zh-TW')+'/votes');
-const url=(l,w=J('',l.urlJa,l.urlEn)||l.url||'')=>loc(/^https:\/\//.test(w)&&!(l.phone&&!/iPhone|iPad|iPod|Android/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))?w:APPS[l.app]||storeUrl(['',0,'',l.app],OS));
-let upd='',base=[],over={},db=null,edit=false,editing=null,sig='';
-const st=(()=>{try{return JSON.parse(localStorage.plaveVote)||{}}catch{return{}}})();
-const S=Object.assign({kind:'',who:[],app:'',left:false,done:{}},st);
-if(!Array.isArray(S.who))S.who=WHO.includes(S.who)?[S.who]:[]; // older saves kept one name
-const save=()=>{try{localStorage.plaveVote=JSON.stringify(S)}catch{}};
-const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10); // KST day
-const dayOf=v=>v?.reset?new Date(Date.now()+(9-v.reset)*36e5).toISOString().slice(0,10)+'@'+v.reset:today(); // checks clear every day at 0:00 KST, or at the vote's own reset hour
-const dopt={timeZone:'Asia/Seoul',month:'numeric',day:'numeric',weekday:'short'},df={ko:new Intl.DateTimeFormat('ko-KR',dopt),ja:new Intl.DateTimeFormat('ja-JP',dopt),en:new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',weekday:'short'}),'zh-Hant':new Intl.DateTimeFormat('zh-TW',{month:'numeric',day:'numeric',weekday:'short'}),'zh-Hans':new Intl.DateTimeFormat('zh-CN',{month:'numeric',day:'numeric',weekday:'short'})},tz=()=>{try{const o=new Intl.DateTimeFormat('en-US',{timeZoneName:'shortOffset'});return ` Your time zone: ${o.resolvedOptions().timeZone.replace(/_/g,' ')} (${o.formatToParts().find(p=>p.type==='timeZoneName').value}).`}catch{return''}},tf=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-const endOf=v=>{let e=Date.parse(v.end);if(v.monthly){const[y,m]=today().split('-');return Date.UTC(y,m,1)-9*36e5-6e4} // last day of this month, 23:59 KST
-if(v.weekly){const n=Date.now();if(e<=n)e+=Math.ceil((n-e+1)/(7*DAY))*7*DAY}return e};
-const phase=v=>v.start&&Date.parse(v.start)>Date.now()?'soon':endOf(v)<=Date.now()?'end':'now';
-// red once the time left reads "1일" or less
-const urgent=v=>endOf(v)-Date.now()<2*DAY;
-// English and Chinese show the viewer's own time zone; Korean and Japanese stay on KST (= JST)
-const zD=new Intl.DateTimeFormat('en-US',{month:'numeric',day:'numeric'}),zT=new Intl.DateTimeFormat('en-US',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),zW=new Intl.DateTimeFormat('zh-TW',{weekday:'short'}),zY=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'});
-const enL=/^en/i.test(navigator.language)?navigator.language:'en-US',enD=new Intl.DateTimeFormat(enL,{month:'short',day:'numeric'}),enT=new Intl.DateTimeFormat(enL,{hour:'numeric',minute:'2-digit'}),enW=new Intl.DateTimeFormat('en-US',{weekday:'long'}),enM=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'long'});
-// {23:30} or {Mon 12:00} in an English or Chinese note is a KST time, turned into the viewer's time (and weekday)
-const local=s=>s.replace(/\{(?:(Sun|Mon|Tue|Wed|Thu|Fri|Sat) )?(\d\d):(\d\d)\}/g,(_,w,a,b)=>{let t=Date.parse(`${today()}T${a}:${b}:00+09:00`);if(w)while(new Date(t+9*36e5).getUTCDay()!==['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(w))t+=DAY;return Z()?(w?zW.format(t)+' ':'')+zT.format(t):(w?enW.format(t)+' ':'')+enT.format(t)});
-const left=ms=>{const m=Math.max(0,Math.floor(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return J((d?`${d}일 ${h}시간`:h?`${h}시간 ${m%60}분`:`${m%60}분`)+' 남음','あと'+(d?`${d}日${h}時間`:h?`${h}時間${m%60}分`:`${m%60}分`),(d?`${d}d ${h}h`:h?`${h}h ${m%60}m`:`${m%60}m`)+' left','剩餘'+(d?`${d}天${h}小時`:h?`${h}小時${m%60}分`:`${m%60}分`))};
-const md=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}),when=(t,o)=>lang==='en'?enD.format(t)+(o?'':', '+enT.format(t)):Z()?zD.format(t)+(o?'':' '+zT.format(t)):md.format(t)+(o?'':' '+tf.format(t));
-const all=()=>[...base.filter(v=>!over[v.id]),...Object.entries(over).filter(([,v])=>!v.deleted).map(([id,v])=>({...v,id}))].filter(v=>v.title&&!isNaN(Date.parse(v.end)));
-// apps that take birthday-ad votes two months ahead: bday is {member: birth month}
-const bday=v=>{const m=(+today().slice(5,7)+1)%12+1,w=Object.keys(v.bday||{}).filter(k=>v.bday[k]===m);return w.length?`<p class="ap bd">${J(`이번 달은 ${esc(w.join(', '))} 생일 투표`,`今月は${esc(w.map(nm).join('、'))}の誕生日投票`,`${esc(w.map(nm).join(', '))}&#39;s birthday vote this month`,`本月是${esc(w.map(nm).join('、'))}的生日投票`)}</p>`:''};
-const name=v=>(J(v.title,v.titleJa,v.titleEn||v.titleJa,v.titleZh)||v.title).replace('{월}',lang==='en'?enM.format(Date.now()):+today().slice(5,7)); // {월} in a title is the current month
-// " / " in a note is a line break on phones and a comma on wide screens
-const row=v=>{const p=phase(v),e=endOf(v),r=e-Date.now(),dn=S.done[v.id]===dayOf(v),who=Array.isArray(v.who)?v.who:[];
-const L=(v.links||[]).filter(l=>l.app);
-return `<article class="v${p==='now'&&urgent(v)?' red':''}${dn?' done':''}" data-id="${esc(v.id)}"><div class="ics${L.length>1?' many':''}">${L.map(l=>ic(l.app)).join('')}</div><div class="tx"><p class="ap">${esc(L.map(l=>/^USEN/.test(l.app)?l.app:nm(l.app)).join(' · '))}</p><h3>${esc(name(v)).replace(/ (?=\d+( 🔥)?$|🔥$)/g,'&nbsp;').replace(/(\d)次/,'$1&#8288;次')}</h3><p class="n">${esc(who.map(w=>w==='플레이브'?'PLAVE':nm(w)).join(J(', ','、',', ','、')))}</p>${v.note?`<p class="n">${esc(J(v.note,v.noteJa,v.noteEn&&local(v.noteEn),v.noteZh&&local(v.noteZh))||v.note).split(' // ').join('<br>').split(' / ').join('<span class="cm">'+J(', ','、',', ','，')+'</span><br class="nl">')}</p>`:''}${bday(v)}</div><div class="m">${p==='now'?`<label class="ck"><input type="checkbox" data-done${dn?' checked':''}>${J('오늘 투표 완료','本日投票済み','Voted today','今日已投票')}</label>`:''}${edit?'<button data-edit>수정</button>':''}</div><div class="t"><b>${p==='soon'?J('','','Starts ','')+when(Date.parse(v.start))+J(' 시작',' 開始','',' 開始'):v.noend?J('기한 없음','期限なし','No deadline','無截止日'):J('','','Ends ','')+(lang==='en'?when(e,v.dateOnly).replace(', ','<i>, </i><br>'):when(e,v.dateOnly))+J(' 마감',' 締切','',' 截止')}</b>${p==='now'&&v.dateOnly?J('<span>시각 미확인</span>','<span>時刻未確認</span>','<span>Time unconfirmed</span>','<span>時間未確認</span>'):''}<span class="lf">${v.noend?'':p==='now'?left(r):p==='soon'?J('','','Ends ','')+when(e,v.dateOnly)+J(' 마감',' 締切','',' 截止'):J('종료','終了','Ended','已結束')}</span></div><div class="links">${L.map(l=>`<a class="go" target="_blank" rel="noopener" href="${esc(url(l))}" aria-label="${esc(nm(l.app))} ${J('투표 보기','投票へ','Vote','去投票')}">${L.length>1?esc(nm(l.app)):J('투표 보기','投票へ','Vote','去投票')}</a>`).join('')}</div></article>`};
-// Hanteo Music Awards: own button while a round is open, and a fixed category order when deadlines are equal
-const isHma=v=>/한터뮤직어워즈|HMA|후즈팬덤상/.test(v.title),HMA=['본상','OST','버추얼','국내 인기상','글로벌 인기상','포브스'];
-const rank=v=>{const i=isHma(v)?HMA.findIndex(k=>v.title.includes(k)):-1;return i>=0?i:(v.links||[]).some(l=>l.app==='멜론')?50:99};
-const none=t=>`<p class="none">${t}</p>`;
-function render(){
- const list=all().sort((a,b)=>endOf(a)-endOf(b)||rank(a)-rank(b)),q=$('q').value.trim().toLowerCase();
- const scope=list,hmaOn=list.some(v=>isHma(v)&&phase(v)==='now');
- if(S.kind==='hma'&&!hmaOn&&list.length)S.kind='';
- const f=scope.filter(v=>(!S.who.length||(v.who||[]).some(w=>S.who.includes(w)))&&(!S.app||(v.links||[]).some(l=>l.app===S.app))&&(!q||(name(v)+' '+v.title+(v.links||[]).map(l=>' '+l.app+' '+nm(l.app)).join('')).toLowerCase().includes(q)));
- const g={now:[],soon:[],end:[]};f.forEach(v=>g[phase(v)].push(v));
- g.soon.sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
- if(S.left)g.now=g.now.filter(v=>S.done[v.id]!==dayOf(v));
- const day=g.now.filter(v=>v.daily),once=g.now.filter(v=>!v.daily),hma=g.now.filter(isHma),hk=S.kind==='hma',every=!S.kind,main=hk?hma:every?g.now:once;
- if(hk)g.soon=g.soon.filter(isHma);
- $('daily').innerHTML=day.map(row).join('')||none(J('조건에 맞는 투표가 없습니다.','条件に合う投票はありません。','No votes match.','沒有符合條件的投票。'));$('now').innerHTML=main.map(row).join('')||none(J('조건에 맞는 투표가 없습니다.','条件に合う投票はありません。','No votes match.','沒有符合條件的投票。'));
- $('soon').innerHTML=g.soon.map(row).join('')||none(J('예정된 투표가 없습니다.','予定されている投票はありません。','No upcoming votes.','目前沒有即將開始的投票。'));
- $('end').innerHTML=g.end.reverse().map(row).join('');$('endbox').hidden=!g.end.length;$('endn').textContent=g.end.length+J('개','件','','');
- const live=scope.filter(v=>phase(v)==='now'),urg=live.filter(urgent).length;
- $('kDaily').hidden=S.kind!=='daily';$('kHma').hidden=!hmaOn;$('kind').classList.toggle('four',hmaOn);$('onceT').textContent=hk?J('HMA 한터뮤직어워즈 투표','HMA ハントミュージックアワード投票','Hanteo Music Awards votes','HMA Hanteo音樂大獎投票'):every?J('전체 투표','すべての投票','All votes','全部投票'):J('기한 안에 하면 되는 투표','期限内にすればOKの投票','Vote any time before the deadline','期限內完成即可的投票');$('onceS').textContent=J('마감 빠른 순 · 한국시간','締切が近い順・日本時間','Soonest first · local time','依截止時間排序・當地時間');$('kOnce').hidden=S.kind==='daily';
- $('kind').querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.setAttribute('aria-pressed',k===S.kind);b.lastElementChild.textContent=k==='daily'?day.length:k==='hma'?hma.length:k?once.length:day.length+once.length});
- $('dayn').textContent=day.length;$('nown').textContent=main.length;$('day').textContent=df[lang].format(Date.now())+J(' 기준',' 時点','','');
- const an=new Set(live.flatMap(v=>(v.links||[]).map(l=>l.app))).size;$('stat').textContent=J(`${an}개 앱 · ${live.length}개 투표 진행 중`+(urg?` · 곧 마감 ${urg}개`:''),`${an}アプリ・投票${live.length}件`+(urg?`・締切間近${urg}件`:''),`${an} apps · ${live.length} votes`+(urg?` · ${urg} closing soon`:''),`${an}個APP・${live.length}個投票`+(urg?`・${urg}個即將截止`:''));
- const ut=Date.parse(upd.includes('T')?upd:upd+'T00:00+09:00');$('upd').textContent=upd&&(lang==='en'?'Last updated '+new Intl.DateTimeFormat(enL,{year:'numeric',month:'short',day:'numeric'}).format(ut)+(upd.includes('T')?' '+enT.format(ut):''):Z()?zh('最後更新 ')+zY.format(ut).replace(/-/g,'.')+(upd.includes('T')?' '+zT.format(ut):''):J('마지막 업데이트 ','最終更新 ')+upd.slice(0,16).replace(/-/g,'.').replace('T',' '));
- $('who').querySelectorAll('input').forEach(c=>c.checked=c.value?S.who.includes(c.value):!S.who.length);
- const names=[...new Set([...Object.keys(APPS),...scope.flatMap(v=>(v.links||[]).map(l=>l.app)).filter(Boolean)])];
- if(S.app&&!names.includes(S.app))S.app='';
- $('app').innerHTML=`<option value="">${J('모든 앱','全アプリ','All apps','全部APP')}</option>`+names.map(a=>`<option value="${esc(a)}"${a===S.app?' selected':''}>${esc(nm(a))}</option>`).join('');
- $('apps').innerHTML=Object.keys(APPS).map(a=>{const c=live.filter(v=>(v.links||[]).some(l=>l.app===a)).length;return `<a${nm(a).length>12?' class="long"':''} target="_blank" rel="noopener" href="${esc(tile(a))}">${ic(a)}<div><b>${esc(nm(a))}</b><span>${c?c+J('개 진행 중','件開催中',' open','個進行中'):J('확인된 투표 없음','確認できた投票なし','No confirmed votes','暫無投票')}</span></div></a>`}).join('');
- $('left').checked=S.left;sig=mark();
-}
-const mark=()=>today()+all().map(v=>dayOf(v)+phase(v)+urgent(v)+endOf(v)).join();
-setInterval(()=>{if(mark()!==sig)return render();const m={};all().forEach(v=>m[v.id]=v);document.querySelectorAll('.live .v').forEach(e=>{const v=m[e.dataset.id];if(v&&!v.noend)e.querySelector('.lf').textContent=left(endOf(v)-Date.now())})},15000);
-const setLang=l=>{lang=l;if(l==='zh-Hant'&&!$('tcf')&&matchMedia('(hover:hover) and (pointer:fine)').matches)document.head.append(Object.assign(document.createElement('link'),{id:'tcf',rel:'stylesheet',href:'https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-tc@6.0.0/index.css'}));document.documentElement.lang=l;$('hname')?.setAttribute('content',J('PLAVE 투표','PLAVE 投票','PLAVE Vote','PLAVE 投票'));$('hman')?.setAttribute('href','home-'+J('ko','zh','en','zh')+'.webmanifest');document.title=J('플레이브 투표 모아보기','PLAVE 投票まとめ','PLAVE Vote Tracker','PLAVE 投票總整理');$('q').placeholder=J('검색','検索','Search','搜尋');
- document.querySelectorAll('[data-ja]').forEach(e=>{e.dataset.ko??=e.innerHTML;e.innerHTML=Z()?zh(e.dataset.zh??e.dataset.en):e.dataset[l]});
- $('lang').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
- $('who').innerHTML=['',...WHO].map((w,i)=>`<label><input type="checkbox" id="w${i}" value="${w}">${w?nm(w):J('전체','全','All','全部')}</label>`).join('')};
-// a shared #ko, #ja, #en, #tw (or #hk) or #cn link wins, then the last choice, then the browser's language
-const hash={'#ko':'ko','#ja':'ja','#en':'en','#tw':'zh-Hant','#hk':'zh-Hant','#cn':'zh-Hans'}[location.hash];
-setLang(hash||S.lang||(/^zh/i.test(navigator.language)?/hant|tw|hk|mo/i.test(navigator.language)?'zh-Hant':'zh-Hans':/^(ja|ko)/i.exec(navigator.language)?.[0].toLowerCase()||'en'));
-$('lang').onclick=e=>{const b=e.target.closest('button');if(b){S.lang=b.dataset.l;save();setLang(S.lang);render()}};
-$('who').onchange=e=>{const w=e.target.value;S.who=!w?[]:e.target.checked?[...S.who,w]:S.who.filter(x=>x!==w);save();render()};
-$('kind').onclick=e=>{const b=e.target.closest('button');if(b){S.kind=b.dataset.k;save();render()}};
-$('app').onchange=e=>{S.app=e.target.value;save();render()};$('q').oninput=render;
-for(const k of['left'])$(k).onchange=e=>{S[k]=e.target.checked;save();render()};
-document.querySelector('main').addEventListener('change',e=>{if(!('done'in e.target.dataset))return;const id=e.target.closest('.v').dataset.id;if(e.target.checked)S.done[id]=dayOf(all().find(v=>v.id===id));else delete S.done[id];save();render()});
-document.querySelector('main').addEventListener('click',e=>{if('edit'in e.target.dataset)open(all().find(v=>v.id===e.target.closest('.v').dataset.id))});
-$('fWho').innerHTML=WHO.map((w,i)=>`<label class="ck"><input type="checkbox" id="fw${i}" value="${w}">${w}</label>`).join('');
-$('fLinks').innerHTML=[0,1,2].map(i=>`<div class="lk"><input id="fa${i}" list="al" placeholder="앱 이름" aria-label="앱 이름 ${i+1}"><input id="fu${i}" type="url" placeholder="https://" aria-label="투표 주소 ${i+1}"></div>`).join('')+`<datalist id="al">${Object.keys(APPS).map(a=>`<option value="${a}">`).join('')}</datalist>`;
-function open(v){editing=v||null;$('dt').textContent=v?'투표 수정':'투표 추가';$('del').hidden=!v;$('del').textContent='삭제';$('ferr').textContent='';
- $('fTitle').value=v?.title||'';$('fNote').value=v?.note||'';$('fStart').value=(v?.start||'').slice(0,16);$('fNo').checked=!!v?.noend;$('fEnd').value=v?.noend?'':(v?.end||'').slice(0,16);noEnd();$('fDate').checked=!!v?.dateOnly;$('fWeek').checked=!!v?.weekly;$('fDay').checked=!!v?.daily;
- WHO.forEach((w,i)=>$('fw'+i).checked=v?(v.who||[]).includes(w):!i);[0,1,2].forEach(i=>{$('fa'+i).value=v?.links?.[i]?.app||'';$('fu'+i).value=v?.links?.[i]?.url||''});$('dlg').showModal()}
-const noEnd=()=>{const n=$('fNo').checked;$('fEnd').required=!n;$('fEnd').disabled=n};$('fNo').onchange=noEnd;
-$('add').onclick=()=>open();$('cancel').onclick=()=>$('dlg').close();
-const write=async(id,data)=>{try{await db.doc('votes/'+id).set(data);$('dlg').close();return true}catch(e){$('ferr').textContent='저장하지 못했습니다. 수정은 페이지 주인만 할 수 있습니다. 주인이라면 잠시 뒤 다시 시도해 주세요.'}};
-$('f').onsubmit=e=>{e.preventDefault();const s=$('fStart').value,no=$('fNo').checked,en=no?'2099-12-31T23:59':$('fEnd').value,links=[0,1,2].map(i=>({app:$('fa'+i).value.trim(),url:$('fu'+i).value.trim()})).filter(l=>l.app);
- if(!links.length)return $('ferr').textContent='앱을 하나 이상 적어 주세요.';if(links.some(l=>l.url&&!/^https:\/\//.test(l.url)))return $('ferr').textContent='주소는 https:// 로 시작해야 합니다.';if(s&&s>=en)return $('ferr').textContent='마감이 시작보다 늦어야 합니다.';
- const d={title:$('fTitle').value.trim(),who:WHO.filter((w,i)=>$('fw'+i).checked),end:en+':00+09:00',links};if(s)d.start=s+':00+09:00';if(no)d.noend=true;else{if($('fDate').checked)d.dateOnly=true;if($('fWeek').checked)d.weekly=true}if($('fDay').checked)d.daily=true;if($('fNote').value.trim())d.note=$('fNote').value.trim();
- if(editing){for(const x of['Ja','En','Zh'])for(const k of['title','note'])if(editing[k]===d[k]&&editing[k+x])d[k+x]=editing[k+x];for(const k of['src','reset','bday','monthly'])if(editing[k]&&(k!=='reset'||d.daily))d[k]=editing[k]}
- write(editing?.id||'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),d)};
-$('del').onclick=()=>{if($('del').textContent==='삭제')return $('del').textContent='정말 삭제';write(editing.id,{deleted:true})};
-const IDS=['fTitle','fNote','fStart','fEnd','fa0','fu0','fa1','fu1','fa2','fu2'],CK=['fDate','fWeek','fDay',...WHO.map((w,i)=>'fw'+i),'fNo'],hot=window.claude?.hot;
-hot?.snapshot?.(()=>({q:$('q').value,open:$('dlg').open,ed:editing,v:IDS.map(i=>$(i).value),c:CK.map(i=>$(i).checked)}));
-const boot=d=>{d=d||{};if(d.q)$('q').value=d.q;render();if(d.open){open(d.ed);IDS.forEach((i,n)=>$(i).value=d.v[n]);CK.forEach((i,n)=>$(i).checked=!!d.c[n]);noEnd()}};
-hot?.ready?hot.ready(boot):boot(hot?.data);
-fetch('votes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{base=j;const u=j.find(v=>v.id==='_meta')?.updated;if(u)upd=u;render()}).catch(()=>{$('msg').textContent=J('기본 투표 목록을 불러오지 못했습니다. 페이지를 새로 열어 주세요.','投票リストを読み込めませんでした。ページを開き直してください。','Could not load the vote list. Please reopen the page.','無法載入投票清單，請重新開啟頁面。')});
-(async()=>{if(!window.claude?.use)return;const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d)return;db=d;
- let ok=null;try{ok=u?await u.isOwner():null}catch{}edit=ok===true;$('add').hidden=!edit;render();
- const t=setTimeout(()=>$('msg').textContent='직접 추가한 투표를 아직 불러오지 못했습니다.',10000);
- db.collection('votes').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(t);$('msg').textContent=''}over={};s.docs.forEach(x=>over[x.id]=x.data());render()},()=>{clearTimeout(t);$('msg').textContent='직접 추가한 투표를 불러오지 못했습니다.'})})();
+  let render2 = function() {
+    const list = all().sort((a, b) => endOf(a) - endOf(b) || rank(a) - rank(b)), q = $("q").value.trim().toLowerCase();
+    const scope = list, hmaOn = list.some((v) => isHma(v) && phase(v) === "now");
+    if (S.kind === "hma" && !hmaOn && list.length) S.kind = "";
+    const f = scope.filter((v) => (!S.who.length || (v.who || []).some((w) => S.who.includes(w))) && (!S.app || (v.links || []).some((l) => l.app === S.app)) && (!q || (name(v) + " " + v.title + (v.links || []).map((l) => " " + l.app + " " + nm(l.app)).join("")).toLowerCase().includes(q)));
+    const g = { now: [], soon: [], end: [] };
+    f.forEach((v) => g[phase(v)].push(v));
+    g.soon.sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+    if (S.left) g.now = g.now.filter((v) => S.done[v.id] !== dayOf(v));
+    const day = g.now.filter((v) => v.daily), once = g.now.filter((v) => !v.daily), hma = g.now.filter(isHma), hk = S.kind === "hma", every = !S.kind, main = hk ? hma : every ? g.now : once;
+    if (hk) g.soon = g.soon.filter(isHma);
+    $("daily").innerHTML = day.map(row).join("") || none(J("조건에 맞는 투표가 없습니다.", "条件に合う投票はありません。", "No votes match.", "沒有符合條件的投票。"));
+    $("now").innerHTML = main.map(row).join("") || none(J("조건에 맞는 투표가 없습니다.", "条件に合う投票はありません。", "No votes match.", "沒有符合條件的投票。"));
+    $("soon").innerHTML = g.soon.map(row).join("") || none(J("예정된 투표가 없습니다.", "予定されている投票はありません。", "No upcoming votes.", "目前沒有即將開始的投票。"));
+    $("end").innerHTML = g.end.reverse().map(row).join("");
+    $("endbox").hidden = !g.end.length;
+    $("endn").textContent = g.end.length + J("개", "件", "", "");
+    const live = scope.filter((v) => phase(v) === "now"), urg = live.filter(urgent).length;
+    $("kDaily").hidden = S.kind !== "daily";
+    $("kHma").hidden = !hmaOn;
+    $("kind").classList.toggle("four", hmaOn);
+    $("onceT").textContent = hk ? J("HMA 한터뮤직어워즈 투표", "HMA ハントミュージックアワード投票", "Hanteo Music Awards votes", "HMA Hanteo音樂大獎投票") : every ? J("전체 투표", "すべての投票", "All votes", "全部投票") : J("기한 안에 하면 되는 투표", "期限内にすればOKの投票", "Vote any time before the deadline", "期限內完成即可的投票");
+    $("onceS").textContent = J("마감 빠른 순 · 한국시간", "締切が近い順・日本時間", "Soonest first · local time", "依截止時間排序・當地時間");
+    $("kOnce").hidden = S.kind === "daily";
+    $("kind").querySelectorAll("button").forEach((b) => {
+      const k = b.dataset.k;
+      b.setAttribute("aria-pressed", k === S.kind);
+      b.lastElementChild.textContent = k === "daily" ? day.length : k === "hma" ? hma.length : k ? once.length : day.length + once.length;
+    });
+    $("dayn").textContent = day.length;
+    $("nown").textContent = main.length;
+    $("day").textContent = df[lang].format(Date.now()) + J(" 기준", " 時点", "", "");
+    const an = new Set(live.flatMap((v) => (v.links || []).map((l) => l.app))).size;
+    $("stat").textContent = J(`${an}개 앱 · ${live.length}개 투표 진행 중` + (urg ? ` · 곧 마감 ${urg}개` : ""), `${an}アプリ・投票${live.length}件` + (urg ? `・締切間近${urg}件` : ""), `${an} apps · ${live.length} votes` + (urg ? ` · ${urg} closing soon` : ""), `${an}個APP・${live.length}個投票` + (urg ? `・${urg}個即將截止` : ""));
+    const ut = Date.parse(upd.includes("T") ? upd : upd + "T00:00+09:00");
+    $("upd").textContent = upd && (lang === "en" ? "Last updated " + new Intl.DateTimeFormat(enL, { year: "numeric", month: "short", day: "numeric" }).format(ut) + (upd.includes("T") ? " " + enT.format(ut) : "") : Z() ? zh("最後更新 ") + zY.format(ut).replace(/-/g, ".") + (upd.includes("T") ? " " + zT.format(ut) : "") : J("마지막 업데이트 ", "最終更新 ") + upd.slice(0, 16).replace(/-/g, ".").replace("T", " "));
+    $("who").querySelectorAll("input").forEach((c) => {
+      c.checked = c.value ? S.who.includes(c.value) : !S.who.length;
+      c.parentNode.classList.toggle("on", c.checked);
+    });
+    const names = [.../* @__PURE__ */ new Set([...Object.keys(APPS), ...scope.flatMap((v) => (v.links || []).map((l) => l.app)).filter(Boolean)])];
+    if (S.app && !names.includes(S.app)) S.app = "";
+    $("app").innerHTML = `<option value="">${J("모든 앱", "全アプリ", "All apps", "全部APP")}</option>` + names.map((a) => `<option value="${esc(a)}"${a === S.app ? " selected" : ""}>${esc(nm(a))}</option>`).join("");
+    $("apps").innerHTML = Object.keys(APPS).map((a) => {
+      const c = live.filter((v) => (v.links || []).some((l) => l.app === a)).length;
+      return `<a${nm(a).length > 12 ? ' class="long"' : ""} target="_blank" rel="noopener" href="${esc(tile(a))}">${ic(a)}<div><b>${esc(nm(a))}</b><span>${c ? c + J("개 진행 중", "件開催中", " open", "個進行中") : J("확인된 투표 없음", "確認できた投票なし", "No confirmed votes", "暫無投票")}</span></div></a>`;
+    }).join("");
+    $("left").checked = S.left;
+    sig = mark();
+  }, open2 = function(v) {
+    editing = v || null;
+    $("dt").textContent = v ? "투표 수정" : "투표 추가";
+    $("del").hidden = !v;
+    $("del").textContent = "삭제";
+    $("ferr").textContent = "";
+    $("fTitle").value = (v == null ? void 0 : v.title) || "";
+    $("fNote").value = (v == null ? void 0 : v.note) || "";
+    $("fStart").value = ((v == null ? void 0 : v.start) || "").slice(0, 16);
+    $("fNo").checked = !!(v == null ? void 0 : v.noend);
+    $("fEnd").value = (v == null ? void 0 : v.noend) ? "" : ((v == null ? void 0 : v.end) || "").slice(0, 16);
+    noEnd();
+    $("fDate").checked = !!(v == null ? void 0 : v.dateOnly);
+    $("fWeek").checked = !!(v == null ? void 0 : v.weekly);
+    $("fDay").checked = !!(v == null ? void 0 : v.daily);
+    WHO.forEach((w, i) => $("fw" + i).checked = v ? (v.who || []).includes(w) : !i);
+    [0, 1, 2].forEach((i) => {
+      var _a2, _b2, _c2, _d;
+      $("fa" + i).value = ((_b2 = (_a2 = v == null ? void 0 : v.links) == null ? void 0 : _a2[i]) == null ? void 0 : _b2.app) || "";
+      $("fu" + i).value = ((_d = (_c2 = v == null ? void 0 : v.links) == null ? void 0 : _c2[i]) == null ? void 0 : _d.url) || "";
+    });
+    $("dlg").showModal();
+  };
+  var render = render2, open = open2;
+  const $ = (i) => document.getElementById(i), esc = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  const DAY = 864e5, WHO = ["플레이브", "예준", "노아", "밤비", "은호", "하민"];
+  let lang = "ko";
+  const HT = "丟並乾亂亙亞佇佈佔併來侖侶侷係俠倀倆倉個們倖倫偉側偵偽傑傖傘備傢傭傯傳債傷傾僅僑僕僥僱價儀儂億儈儉儐儔儕儘償優儲儷儸儻儼兇兌兒兗內兩冊冑冪凍凜凱別刪則剋剎剛剝剴創剷劃劇劉劊劍劑勁動務勛勝勞勢勳勵勸勻匯匱區協卹卻厭厲參叢吒吳吶呂員唸問啞啟喚喪喫喬單喲嗆嗇嗎嗚嗶嘆嘍嘔嘖嘗嘩嘮嘯嘰噓噥噯噴噸噹嚀嚇嚐嚕嚥嚨嚮嚴嚶囀囁囂囈囉囌囑囪國圍園圓圖團執堅堊堝堯報場塊塋塒塗塚塢塵塹墊墜墮墳墾壇壎壓壘壙壞壟壢壩壯壺壽夠夢夥夾奐奧奩奪奮妝姍姦娛婁婦媧媼媽嫗嫵嫻嬈嬋嬌嬤嬪嬰嬸孃孫學孿宮寢實寧審寫寬寵寶將專尋對導尷屆屍屜屢層屨屬岡峴島峽崑崗崙崢嵐嶄嶇嶔嶸嶺嶼嶽巒巔巖帥師帳帶幀幃幗幟幣幫幹幾庫廁廂廄廈廚廝廟廠廢廣廬廳弒弔張強彆彈彌彎彙彥彫彿後徑從徠復徵徹恆恥悅悵悶悽惡惱惻愛愜愴愷愾慄態慍慘慚慟慣慫慮慶慼慾憂憊憐憑憚憤憫憮憲憶懇應懍懣懲懶懷懸懺懼懾戀戰戲戶拋挾捨捫捱捲掃掄掙掛採揀揚換揮損搖搗搶摑摟摯摺摻撈撐撓撥撫撲撳撻撾撿擁擄擇擊擋擔據擠擬擰擱擲擴擷擺擻擾攆攏攔攙攜攝攣攤攪攬敗敘敵數斂斃斕斬斷於昇時晉晝暈暉暘暢暫曄曆曇曉曖曠曬書會朧朮東枴柵桿梔條梟棄棗棟棧棲楊楓楨業極榦榮構槍槓槨槳樁樂樅樑樓標樞樣樸樹樺橈橋機橢橫檔檜檢檣檮檯檳檸檻櫃櫓櫚櫛櫝櫥櫬櫻欄權欖欽歎歐歟歡歲歷歸歿殘殤殮殯殲殺殼毀毆氈氣氫氬氳氾汎汙決沒沖況洩洶浹涇涼淒淚淨淪淵淺渙減渦測渾湊湧湯準溝溫溼滄滅滌滬滯滲滷滾滿漁漢漣漬漲漸漿潑潔潛潤潯潰澀澆澗澠澤澦澱濁濃濕濘濛濟濤濫濰濱濺濾瀆瀉瀋瀏瀕瀘瀝瀟瀨瀰瀲瀾灑灘灣灤災為烏無煉煙煥煩煬熒熱熾燈燉燒燙燜營燦燬燭燴燻燼燾爍爐爛爭爺爾牆牘牽犖犛犢犧狀狹狽猙猶獄獅獎獨獰獲獵獷獸獺獻玀現琺琿瑣瑤瑩瑪璣璦環璽璿瓊瓏瓔瓚甌甕產甦畝畢畫異當疇疊痙痠瘋瘍瘓瘡瘧瘺療癆癒癘癟癡癢癥癩癬癮癱癲發皚皰皺盃盜盞盡監盤盧盪眾睏睜睞瞞瞼矇矓矚矯硃硯碩確碼磚磧磯礎礙礦礪礫礬祕祿禍禎禦禪禮禱禿秈稅稈稜稟種稱穀穌積穎穠穡穢穩穫窩窪窮窯窺竄竅竇竊競筆筍筧箇箋箏節範築篠篤篩簍簑簞簡簣簫簽簾籃籌籟籠籤籬籮籲粵糝糞糧糰糾紀紂約紅紆紇紉紋納紐純紕紗紙級紛紜紡紮細紱紲紳紹紼絀終絃組絆結絕絛絞絡絢給絨絰統絲絳絹綁綏綑經綜綞綠綢綬維綰綱網綴綵綸綺綻綽綾綿緇緊緒緘緙線緝緞締緣編緩緬緯緲練緹緻縈縉縊縐縑縛縝縞縣縫縮縱縲縴縵縷縹總績繃繅繆繒織繕繚繞繡繩繪繫繭繳繹繼繽續纏纓纔纖纜缽罈罌罰罵罷羅羈羋羨義羶習翹聖聞聯聰聲聳聶職聽聾肅脅脈脣脩脫脹腎腦腫腳腸膚膠膩膽膾膿臉臍臏臘臚臟臢臥臨臺與興舉舊艙艦艱艷芻苧茲荊莊莖莢莧華菴菸萇萊萬萵葉葦葷蒐蒞蒼蓀蓆蓋蓮蔔蔣蔥蔭蕩蕪蕭薊薑薔薦薩薹薺藍藝藥藪藹藺蘆蘇蘊蘋蘚蘭蘿處虛虜號虧蛻蜆蝕蝦蝨蝸螞螢螻蟈蟬蟯蟲蟻蠅蠍蠔蠟蠣蠱蠶蠻術衛衝袞裊補裝裡製複褲褸褻襖襠襤襪襬襯襲見規覓視覦親覬覲覺覽觀觴觸訂訃計訊訌討訐訓訕訖託記訛訝訟訢訣訥訪設許訴訶診註証詁詆詐詔評詖詛詞詠詢詣試詩詫詬詭詮詰話該詳詼誅誇誌認誑誕誘誚語誠誡誣誤誥誦誨說誰課誶誹誼調諂諄談諉請諍諒論諛諜諦諧諫諭諮諱諳諶諷諸諺諼諾謀謁謂謄謊謎謐謗謙講謝謠謨謫謬謹譁證譎譏識譙譚譜譟譫譯議譴護譽讀變讒讓讖讚讜豈豎豐豔豬貓貝貞負財貢貧貨販貪貫責貯貲貳貴貶買貸費貼貽貿賀賁賂賃賄賅資賈賊賑賒賓賜賞賠賡賢賣賤賦質賬賭賴賺賻購賽贅贈贊贍贏贓贖贗贛趕趙趨跡踐踴蹕蹟蹣蹤蹺躂躉躊躋躍躑躓躡躪軀車軋軌軍軒軔軛軟軸軻軼軾較載輊輒輓輔輕輛輜輝輞輟輥輦輩輪輯輳輸輻輾輿轂轄轅轉轍轎轔轟轡辦辭辮辯農迴逕這連週進遊運過達違遙遜遞遠適遲遷選遺遼邁還邇邊邏邐郵鄉鄒鄧鄭鄰鄴酈醃醜醞醣醫醬醱釀釁釅釋釐釗釘釙針釣釦釧釩釵鈉鈍鈐鈑鈔鈕鈞鈣鈴鈷鈸鈹鈽鈾鈿鉀鉅鉉鉋鉍鉑鉗鉚鉛鉤鉸鉻銀銅銑銓銖銘銜銨銬銳銷銻銼鋁鋅鋇鋒鋤鋪鋰鋸鋼錄錐錕錘錙錚錠錡錢錦錨錫錮錯錳錶鍊鍋鍍鍔鍚鍛鍥鍬鍰鍵鍾鎂鎊鎔鎖鎘鎚鎢鎬鎮鎰鎳鏃鏈鏍鏑鏗鏘鏜鏝鏟鏡鏢鏤鏨鏽鐃鐘鐫鐮鐲鐳鐵鐸鐺鑄鑑鑒鑠鑣鑰鑲鑷鑼鑽鑾鑿長門閂閃閉開閎閏閑閒間閔閘閡閣閤閥閨閩閭閱閻闆闈闊闋闌闐闔闕闖關闡闢陘陝陞陣陰陳陸陽隊階隕際隨險隱隴隸隻雋雖雙雛雜雞離難雲電霑霧霽靂靄靈靜靦靨鞏鞦韁韃韆韉韋韌韓韜韻響頁頂頃項順須頊頌預頑頒頓頗領頜頡頤頭頰頷頸頹頻顆題額顎顏顓願顛類顥顧顫顯顰顱風颯颱颳颶颺颼飄飛飢飩飪飭飯飲飴飼飽飾餃餅餉養餌餒餓餘餚餛餞餡館餵餾餿饅饉饑饒饗饜饞馬馭馮馱馳馴駁駐駑駒駕駙駛駝駟駢駭駱駿騁騎騖騙騫騰騷騾驀驃驅驍驕驗驚驛驟驢驥驪骯髏髒體髖髮鬆鬍鬚鬢鬥鬧鬨鬱魎魘魚魯魷鮑鮪鮫鮭鮮鯀鯉鯊鯖鯛鯧鯨鯽鰍鰓鰥鰭鰱鰻鰾鱉鱔鱖鱗鱟鱷鱸鳥鳩鳳鳴鳶鴆鴉鴒鴕鴛鴣鴦鴨鴻鴿鵑鵝鵠鵡鵪鵬鵲鶉鶯鶴鷂鷓鷗鷥鷹鷺鸚鸛鸞鹵鹹鹼鹽麗麥麩麴麵麼黃黌點黨黴黷鼕鼴齊齋齒齜齟齡齣齦齧齪齬齲齷龍龐龔龜", HS = "丢并干乱亘亚伫布占并来仑侣局系侠伥俩仓个们幸伦伟侧侦伪杰伧伞备家佣偬传债伤倾仅侨仆侥雇价仪侬亿侩俭傧俦侪尽偿优储俪㑩傥俨凶兑儿兖内两册胄幂冻凛凯别删则克刹刚剥剀创铲划剧刘刽剑剂劲动务勋胜劳势勋励劝匀汇匮区协恤却厌厉参丛咤吴呐吕员念问哑启唤丧吃乔单哟呛啬吗呜哔叹喽呕啧尝哗唠啸叽嘘哝嗳喷吨当咛吓尝噜咽咙向严嘤啭嗫嚣呓啰苏嘱囱国围园圆图团执坚垩埚尧报场块茔埘涂冢坞尘堑垫坠堕坟垦坛埙压垒圹坏垄坜坝壮壶寿够梦伙夹奂奥奁夺奋妆姗奸娱娄妇娲媪妈妪妩娴娆婵娇嬷嫔婴婶娘孙学孪宫寝实宁审写宽宠宝将专寻对导尴届尸屉屡层屦属冈岘岛峡昆岗仑峥岚崭岖嵚嵘岭屿岳峦巅岩帅师帐带帧帏帼帜币帮干几库厕厢厩厦厨厮庙厂废广庐厅弑吊张强别弹弥弯汇彦雕佛后径从徕复征彻恒耻悦怅闷凄恶恼恻爱惬怆恺忾栗态愠惨惭恸惯怂虑庆戚欲忧惫怜凭惮愤悯怃宪忆恳应懔懑惩懒怀悬忏惧慑恋战戏户抛挟舍扪挨卷扫抡挣挂采拣扬换挥损摇捣抢掴搂挚折掺捞撑挠拨抚扑揿挞挝捡拥掳择击挡担据挤拟拧搁掷扩撷摆擞扰撵拢拦搀携摄挛摊搅揽败叙敌数敛毙斓斩断于升时晋昼晕晖旸畅暂晔历昙晓暧旷晒书会胧术东拐栅杆栀条枭弃枣栋栈栖杨枫桢业极干荣构枪杠椁桨桩乐枞梁楼标枢样朴树桦桡桥机椭横档桧检樯梼台槟柠槛柜橹榈栉椟橱榇樱栏权榄钦叹欧欤欢岁历归殁残殇殓殡歼杀壳毁殴毡气氢氩氲泛泛污决没冲况泄汹浃泾凉凄泪净沦渊浅涣减涡测浑凑涌汤准沟温湿沧灭涤沪滞渗卤滚满渔汉涟渍涨渐浆泼洁潜润浔溃涩浇涧渑泽滪淀浊浓湿泞蒙济涛滥潍滨溅滤渎泻沈浏濒泸沥潇濑弥潋澜洒滩湾滦灾为乌无炼烟焕烦炀荧热炽灯炖烧烫焖营灿毁烛烩熏烬焘烁炉烂争爷尔墙牍牵荦牦犊牺状狭狈狰犹狱狮奖独狞获猎犷兽獭献猡现珐珲琐瑶莹玛玑瑷环玺璇琼珑璎瓒瓯瓮产苏亩毕画异当畴叠痉酸疯疡痪疮疟瘘疗痨愈疠瘪痴痒症癞癣瘾瘫癫发皑疱皱杯盗盏尽监盘卢荡众困睁睐瞒睑蒙眬瞩矫朱砚硕确码砖碛矶础碍矿砺砾矾秘禄祸祯御禅礼祷秃籼税秆棱禀种称谷稣积颖秾穑秽稳获窝洼穷窑窥窜窍窦窃竞笔笋笕个笺筝节范筑筿笃筛篓蓑箪简篑箫签帘篮筹籁笼签篱箩吁粤糁粪粮团纠纪纣约红纡纥纫纹纳纽纯纰纱纸级纷纭纺扎细绂绁绅绍绋绌终弦组绊结绝绦绞络绚给绒绖统丝绛绢绑绥捆经综缍绿绸绶维绾纲网缀彩纶绮绽绰绫绵缁紧绪缄缂线缉缎缔缘编缓缅纬缈练缇致萦缙缢绉缣缚缜缟县缝缩纵缧纤缦缕缥总绩绷缫缪缯织缮缭绕绣绳绘系茧缴绎继缤续缠缨才纤缆钵坛罂罚骂罢罗羁芈羡义膻习翘圣闻联聪声耸聂职听聋肃胁脉唇修脱胀肾脑肿脚肠肤胶腻胆脍脓脸脐膑腊胪脏臜卧临台与兴举旧舱舰艰艳刍苎兹荆庄茎荚苋华庵烟苌莱万莴叶苇荤搜莅苍荪席盖莲卜蒋葱荫荡芜萧蓟姜蔷荐萨苔荠蓝艺药薮蔼蔺芦苏蕴苹藓兰萝处虚虏号亏蜕蚬蚀虾虱蜗蚂萤蝼蝈蝉蛲虫蚁蝇蝎蚝蜡蛎蛊蚕蛮术卫冲衮袅补装里制复裤褛亵袄裆褴袜摆衬袭见规觅视觎亲觊觐觉览观觞触订讣计讯讧讨讦训讪讫托记讹讶讼䜣诀讷访设许诉诃诊注证诂诋诈诏评诐诅词咏询诣试诗诧诟诡诠诘话该详诙诛夸志认诳诞诱诮语诚诫诬误诰诵诲说谁课谇诽谊调谄谆谈诿请诤谅论谀谍谛谐谏谕咨讳谙谌讽诸谚谖诺谋谒谓誊谎谜谧谤谦讲谢谣谟谪谬谨哗证谲讥识谯谭谱噪谵译议谴护誉读变谗让谶赞谠岂竖丰艳猪猫贝贞负财贡贫货贩贪贯责贮赀贰贵贬买贷费贴贻贸贺贲赂赁贿赅资贾贼赈赊宾赐赏赔赓贤卖贱赋质账赌赖赚赙购赛赘赠赞赡赢赃赎赝赣赶赵趋迹践踊跸迹蹒踪跷跶趸踌跻跃踯踬蹑躏躯车轧轨军轩轫轭软轴轲轶轼较载轾辄挽辅轻辆辎辉辋辍辊辇辈轮辑辏输辐辗舆毂辖辕转辙轿辚轰辔办辞辫辩农回迳这连周进游运过达违遥逊递远适迟迁选遗辽迈还迩边逻逦邮乡邹邓郑邻邺郦腌丑酝糖医酱酦酿衅酽释厘钊钉钋针钓扣钏钒钗钠钝钤钣钞钮钧钙铃钴钹铍钸铀钿钾巨铉铇铋铂钳铆铅钩铰铬银铜铣铨铢铭衔铵铐锐销锑锉铝锌钡锋锄铺锂锯钢录锥锟锤锱铮锭锜钱锦锚锡锢错锰表炼锅镀锷钖锻锲锹锾键钟镁镑镕锁镉锤钨镐镇镒镍镞链镙镝铿锵镗镘铲镜镖镂錾锈铙钟镌镰镯镭铁铎铛铸鉴鉴铄镳钥镶镊锣钻銮凿长门闩闪闭开闳闰闲闲间闵闸阂阁合阀闺闽闾阅阎板闱阔阕阑阗阖阙闯关阐辟陉陕升阵阴陈陆阳队阶陨际随险隐陇隶只隽虽双雏杂鸡离难云电沾雾霁雳霭灵静腼靥巩秋缰鞑千鞯韦韧韩韬韵响页顶顷项顺须顼颂预顽颁顿颇领颌颉颐头颊颔颈颓频颗题额颚颜颛愿颠类颢顾颤显颦颅风飒台刮飓飏飕飘飞饥饨饪饬饭饮饴饲饱饰饺饼饷养饵馁饿余肴馄饯馅馆喂馏馊馒馑饥饶飨餍馋马驭冯驮驰驯驳驻驽驹驾驸驶驼驷骈骇骆骏骋骑骛骗骞腾骚骡蓦骠驱骁骄验惊驿骤驴骥骊肮髅脏体髋发松胡须鬓斗闹哄郁魉魇鱼鲁鱿鲍鲔鲛鲑鲜鲧鲤鲨鲭鲷鲳鲸鲫鳅鳃鳏鳍鲢鳗鳔鳖鳝鳜鳞鲎鳄鲈鸟鸠凤鸣鸢鸩鸦鸰鸵鸳鸪鸯鸭鸿鸽鹃鹅鹄鹉鹌鹏鹊鹑莺鹤鹞鹧鸥鸶鹰鹭鹦鹳鸾卤咸碱盐丽麦麸曲面么黄黉点党霉黩冬鼹齐斋齿龇龃龄出龈啮龊龉龋龌龙庞龚龟", H = new Map([...HT].map((c, i) => [c, HS[i]]));
+  const Z = () => lang.startsWith("zh"), zh = (s) => lang === "zh-Hans" && typeof s === "string" ? s.replace(/[\u4e00-\u9fff]/g, (c) => H.get(c) || c).replace(/总整理|串流播放|捷径|搜寻|依截止/g, (w) => ({ 总整理: "汇总", 串流播放: "播放量", 捷径: "快捷入口", 搜寻: "搜索", 依截止: "按截止" })[w]) : s;
+  const J = (k, j, e, z) => lang === "ja" ? j : lang === "en" ? e : Z() ? zh(z != null ? z : e) : k;
+  const EN = { "플레이브": "PLAVE", "예준": "Yejun", "노아": "Noah", "밤비": "Bamby", "은호": "Eunho", "하민": "Hamin" };
+  const JA = { "플레이브": "PLAVE", "예준": "Yejun", "노아": "Noah", "밤비": "Bamby", "은호": "Eunho", "하민": "Hamin", "후즈팬": "Whosfan", "엠넷플러스": "Mnet Plus", "쿠궁": "coogoong", "뮤빗": "Mubeat", "최애돌": "CHOEAEDOL", "팬플러스": "FANPLUS", "포도알": "PODOAL", "upick": "UPICK", "higher": "HIGHER", "아이돌픽": "IDOLPICK", "벅스": "Bugs", "아이도키": "Idoki", "팬앤스타": "FAN N STAR", "멜론": "Melon", "아이돌챔프": "IDOLCHAMP", "마이원픽": "MY1PICK" };
+  const nm = (x) => x === "USEN 推し活リクエスト" ? J("USEN 推しリク", "USEN 推しリク", "USEN Oshi-Riku", "USEN 推しリク") : J(x, JA[x], EN[x] || JA[x]) || x;
+  const ua = navigator.userAgent, OS = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/i.test(ua) || /Macintosh/.test(ua) && navigator.maxTouchPoints > 1 ? "ios" : "web";
+  const STORE = { "후즈팬": ["https://whosfan.com/", 1473903262, "", "Whosfan"], "엠넷플러스": ["https://www.mnetplus.world/", 6443405421, "", "Mnet Plus"], "쿠궁": ["https://open.coogoong.com", 1641638840, "", "coogoong"], "뮤빗": ["", 1320789688, "com.vlending.apps.mubeat", "Mubeat"], "muniverse": ["https://www.muniverse.io/votes", 6749677921, "com.tnk.muniverse", "MUNIVERSE"], "최애돌": ["https://www.myloveidol.com/?locale=ko", 1131995698, "net.ib.mn", "최애돌"], "팬플러스": ["https://fanplus.co.kr/votes", 1448805815, "com.photocard.allstar", "팬플러스"], "포도알": ["https://podoal.io/", 1578068536, "kr.fanbridge.podoal", "포도알 PODOAL"], "upick": ["", 6443780271, "", "UPICK 유픽"], "higher": ["https://higher.fan/", 1672001935, "com.dalcomsoft.mysu.a", "HIGHER"], "아이돌픽": ["https://idolpick.donga.com/", 1461429755, "com.donga.idolpick", "아이돌픽"], "벅스": ["https://music.bugs.co.kr/", 348555322, "com.neowiz.android.bugs", "벅스"], "USEN 推し活リクエスト": ["https://usen.oshireq.com/"], "아이도키": ["", 6472414365, "app.idoki.client", "아이도키"], "팬앤스타": ["https://fannstar.tf.co.kr/rank", 1201049037, "kr.co.tf.starwars", "팬앤스타"], "멜론": ["https://www.melon.com/melonaward/weekAward.htm", 415597317, "com.iloen.melon", "멜론"], "아이돌챔프": ["", 1185735018, "com.nwz.ichampclient", "아이돌챔프"], "마이원픽": ["https://www.my1pick.com/", 1496135213, "com.my1pick.android", "마이원픽"], "JK Fandom": ["https://jk-fandom-app.go.link/8F2ZY"], "LiNC": ["", 6467824343, "io.stayge.youmeonapp", "LiNC"], "Only Hits": ["https://onlyhitsradio.net/ko/vote/kpop"] };
+  const storeUrl = ([web, id, pkg, q], os) => !q ? web : os === "ios" ? id ? "https://apps.apple.com/app/id" + id : "https://apps.apple.com/kr/iphone/search?term=" + encodeURIComponent(q) : os === "android" || !web ? pkg ? "https://play.google.com/store/apps/details?id=" + pkg : "https://play.google.com/store/search?c=apps&q=" + encodeURIComponent(q) : web;
+  const GET = { "후즈팬": "https://whosfan.com/contents/6b17bb53b2143522fe08e525", "아이도키": "https://idoki.chottu.link/rFKFUK", "JK Fandom": "https://jk-fandom-app.go.link/8F2ZY" }, GETWEB = { "팬앤스타": "https://fannstar.tf.co.kr/mission", "벅스": "https://favorite.bugs.co.kr/heartchargingstation", "아이돌픽": "https://idolpick.donga.com/point/charge.php" };
+  const tile = (a) => {
+    if (a === "팬앤스타" && lang !== "ko" && OS !== "web") return APPS[a];
+    const g = GETWEB[a] || /^(ios|android)$/.test(OS) && GET[a];
+    return loc(Array.isArray(g) ? J(...g) : g || APPS[a]);
+  };
+  const APPS = Object.fromEntries(Object.entries(STORE).map(([n, s]) => [n, storeUrl(s, OS)]));
+  const IC = { "후즈팬": ["W", "#38a5ea", "#3563dc"], "엠넷플러스": ["M+", "#ff4fae", "#d9127c"], "쿠궁": ["C", "#22b8f0", "#1787d8"], "뮤빗": ["mb", "#8a5cf6", "#5a2fd0"], "muniverse": ["mu", "#1fae82", "#0c7a63"], "최애돌": ["♥", "#ff6b6b", "#e0384f"], "팬플러스": ["+", "#ff7a70", "#e8453f"], "포도알": ["P", "#a35be8", "#6f2fc0"], "upick": ["UP", "#5575ff", "#2f45d0"], "higher": ["H", "#4a4a62", "#1d1d2c"], "아이돌픽": ["ip", "#7a57ea", "#4a30b8"], "벅스": ["B", "#ff6038", "#d93a14"], "USEN 推し活リクエスト": ["U", "#2f3658", "#171c34"], "아이도키": ["id", "#ff7fb4", "#d94488"], "팬앤스타": ["F★", "#ff6b97", "#d8376b"], "멜론": ["M", "#24b04a", "#128234"], "아이돌챔프": ["IC", "#ffab2e", "#c96a00"], "마이원픽": ["1P", "#f0329f", "#b80f73"], "JK Fandom": ["JK", "#8f4dff", "#5a1fd0"], "LiNC": ["Li", "#22b8a6", "#0c7f86"], "Only Hits": ["OH", "#e0218a", "#8f0f56"] };
+  const ic = (a) => {
+    const c = IC[a] || [String(a).slice(0, 2), "#7a57ea", "#4a30b8"];
+    return `<i class="ic" aria-hidden="true" style="font-style:normal;background:linear-gradient(135deg,${c[1]},${c[2]})">${esc(c[0])}</i>`;
+  };
+  const loc = (u) => lang === "ko" ? u : u.replace(/^https:\/\/onlyhitsradio\.net\/ko\//, "https://onlyhitsradio.net/" + J("", "ja", "en") + "/").replace(/^https:\/\/fannstar\.tf\.co\.kr/, "https://" + J("", "jp", "en", "cn") + ".fannstar.tf.co.kr").replace(/^(https:\/\/www\.myloveidol\.com\/.*locale=)ko/, "$1" + J("", "ja", "en", lang === "zh-Hans" ? "zh-cn" : "zh-tw")).replace(/^https:\/\/fsn-app\.my1pick\.com\/app\/link\/[^#]*\?(?!.*lang=)[^#]*/, (m) => m + "&lang=" + J("", "ja", "en", lang === "zh-Hans" ? "zh-cn" : "zh-tw")).replace(/^https:\/\/fanplus\.co\.kr\/votes/, "https://fanplus.co.kr/" + J("", "ja-JP", "en-US", lang === "zh-Hans" ? "zh-CN" : "zh-TW") + "/votes");
+  const url = (l, w = J("", l.urlJa, l.urlEn) || l.url || "") => loc(/^https:\/\//.test(w) && !(l.phone && !/iPhone|iPad|iPod|Android/.test(navigator.userAgent) && !(navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) ? w : APPS[l.app] || storeUrl(["", 0, "", l.app], OS));
+  let upd = "", base = [], over = {}, db = null, edit = false, editing = null, sig = "";
+  const st = (() => {
+    try {
+      return JSON.parse(localStorage.plaveVote) || {};
+    } catch {
+      return {};
+    }
+  })();
+  const S = Object.assign({ kind: "", who: [], app: "", left: false, done: {} }, st);
+  if (!Array.isArray(S.who)) S.who = WHO.includes(S.who) ? [S.who] : [];
+  const save = () => {
+    try {
+      localStorage.plaveVote = JSON.stringify(S);
+    } catch {
+    }
+  };
+  const today = () => new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+  const dayOf = (v) => (v == null ? void 0 : v.reset) ? new Date(Date.now() + (9 - v.reset) * 36e5).toISOString().slice(0, 10) + "@" + v.reset : today();
+  const dopt = { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", weekday: "short" }, df = { ko: new Intl.DateTimeFormat("ko-KR", dopt), ja: new Intl.DateTimeFormat("ja-JP", dopt), en: new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", weekday: "short" }), "zh-Hant": new Intl.DateTimeFormat("zh-TW", { month: "numeric", day: "numeric", weekday: "short" }), "zh-Hans": new Intl.DateTimeFormat("zh-CN", { month: "numeric", day: "numeric", weekday: "short" }) }, tz = () => {
+    try {
+      const o = new Intl.DateTimeFormat("en-US", { timeZoneName: "shortOffset" });
+      return ` Your time zone: ${o.resolvedOptions().timeZone.replace(/_/g, " ")} (${o.formatToParts().find((p) => p.type === "timeZoneName").value}).`;
+    } catch {
+      return "";
+    }
+  }, tf = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const endOf = (v) => {
+    let e = Date.parse(v.end);
+    if (v.monthly) {
+      const [y, m] = today().split("-");
+      return Date.UTC(y, m, 1) - 9 * 36e5 - 6e4;
+    }
+    if (v.weekly) {
+      const n = Date.now();
+      if (e <= n) e += Math.ceil((n - e + 1) / (7 * DAY)) * 7 * DAY;
+    }
+    return e;
+  };
+  const phase = (v) => v.start && Date.parse(v.start) > Date.now() ? "soon" : endOf(v) <= Date.now() ? "end" : "now";
+  const urgent = (v) => endOf(v) - Date.now() < 2 * DAY;
+  const zD = new Intl.DateTimeFormat("en-US", { month: "numeric", day: "numeric" }), zT = new Intl.DateTimeFormat("en-US", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }), zW = new Intl.DateTimeFormat("zh-TW", { weekday: "short" }), zY = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit" });
+  const enL = /^en/i.test(navigator.language) ? navigator.language : "en-US", enD = new Intl.DateTimeFormat(enL, { month: "short", day: "numeric" }), enT = new Intl.DateTimeFormat(enL, { hour: "numeric", minute: "2-digit" }), enW = new Intl.DateTimeFormat("en-US", { weekday: "long" }), enM = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", month: "long" });
+  const local = (s) => s.replace(/\{(?:(Sun|Mon|Tue|Wed|Thu|Fri|Sat) )?(\d\d):(\d\d)\}/g, (_, w, a, b) => {
+    let t = Date.parse(`${today()}T${a}:${b}:00+09:00`);
+    if (w) while (new Date(t + 9 * 36e5).getUTCDay() !== ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(w)) t += DAY;
+    return Z() ? (w ? zW.format(t) + " " : "") + zT.format(t) : (w ? enW.format(t) + " " : "") + enT.format(t);
+  });
+  const left = (ms) => {
+    const m = Math.max(0, Math.floor(ms / 6e4)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
+    return J((d ? `${d}일 ${h}시간` : h ? `${h}시간 ${m % 60}분` : `${m % 60}분`) + " 남음", "あと" + (d ? `${d}日${h}時間` : h ? `${h}時間${m % 60}分` : `${m % 60}分`), (d ? `${d}d ${h}h` : h ? `${h}h ${m % 60}m` : `${m % 60}m`) + " left", "剩餘" + (d ? `${d}天${h}小時` : h ? `${h}小時${m % 60}分` : `${m % 60}分`));
+  };
+  const md = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric" }), when = (t, o) => lang === "en" ? enD.format(t) + (o ? "" : ", " + enT.format(t)) : Z() ? zD.format(t) + (o ? "" : " " + zT.format(t)) : md.format(t) + (o ? "" : " " + tf.format(t));
+  const all = () => [...base.filter((v) => !over[v.id]), ...Object.entries(over).filter(([, v]) => !v.deleted).map(([id, v]) => ({ ...v, id }))].filter((v) => v.title && !isNaN(Date.parse(v.end)));
+  const bday = (v) => {
+    const m = (+today().slice(5, 7) + 1) % 12 + 1, w = Object.keys(v.bday || {}).filter((k) => v.bday[k] === m);
+    return w.length ? `<p class="ap bd">${J(`이번 달은 ${esc(w.join(", "))} 생일 투표`, `今月は${esc(w.map(nm).join("、"))}の誕生日投票`, `${esc(w.map(nm).join(", "))}&#39;s birthday vote this month`, `本月是${esc(w.map(nm).join("、"))}的生日投票`)}</p>` : "";
+  };
+  const name = (v) => (J(v.title, v.titleJa, v.titleEn || v.titleJa, v.titleZh) || v.title).replace("{월}", lang === "en" ? enM.format(Date.now()) : +today().slice(5, 7));
+  const row = (v) => {
+    const p = phase(v), e = endOf(v), r = e - Date.now(), dn = S.done[v.id] === dayOf(v), who = Array.isArray(v.who) ? v.who : [];
+    const L = (v.links || []).filter((l) => l.app);
+    return `<article class="v${p === "now" && urgent(v) ? " red" : ""}${dn ? " done" : ""}${L.length > 1 ? " mny" : ""}" data-id="${esc(v.id)}"><div class="ics${L.length > 1 ? " many" : ""}">${L.map((l) => ic(l.app)).join("")}</div><div class="tx"><p class="ap">${esc(L.map((l) => /^USEN/.test(l.app) ? l.app : nm(l.app)).join(" · "))}</p><h3>${esc(name(v)).replace(/ (?=\d+( 🔥)?$|🔥$)/g, "&nbsp;").replace(/(\d)次/, "$1&#8288;次")}</h3><p class="n">${esc(who.map((w) => w === "플레이브" ? "PLAVE" : nm(w)).join(J(", ", "、", ", ", "、")))}</p>${v.note ? `<p class="n">${esc(J(v.note, v.noteJa, v.noteEn && local(v.noteEn), v.noteZh && local(v.noteZh)) || v.note).split(" // ").join("<br>").split(" / ").join('<span class="cm">' + J(", ", "、", ", ", "，") + '</span><br class="nl">')}</p>` : ""}${bday(v)}</div><div class="m">${p === "now" ? `<label class="ck"><input type="checkbox" data-done${dn ? " checked" : ""}>${J("오늘 투표 완료", "本日投票済み", "Voted today", "今日已投票")}</label>` : ""}${edit ? "<button data-edit>수정</button>" : ""}</div><div class="t"><b>${p === "soon" ? J("", "", "Starts ", "") + when(Date.parse(v.start)) + J(" 시작", " 開始", "", " 開始") : v.noend ? J("기한 없음", "期限なし", "No deadline", "無截止日") : J("", "", "Ends ", "") + (lang === "en" ? when(e, v.dateOnly).replace(", ", "<i>, </i><br>") : when(e, v.dateOnly)) + J(" 마감", " 締切", "", " 截止")}</b>${p === "now" && v.dateOnly ? J("<span>시각 미확인</span>", "<span>時刻未確認</span>", "<span>Time unconfirmed</span>", "<span>時間未確認</span>") : ""}<span class="lf">${v.noend ? "" : p === "now" ? left(r) : p === "soon" ? J("", "", "Ends ", "") + when(e, v.dateOnly) + J(" 마감", " 締切", "", " 截止") : J("종료", "終了", "Ended", "已結束")}</span></div><div class="links">${L.map((l) => `<a class="go" target="_blank" rel="noopener" href="${esc(url(l))}" aria-label="${esc(nm(l.app))} ${J("투표 보기", "投票へ", "Vote", "去投票")}">${L.length > 1 ? esc(nm(l.app)) : J("투표 보기", "投票へ", "Vote", "去投票")}</a>`).join("")}</div></article>`;
+  };
+  const isHma = (v) => /한터뮤직어워즈|HMA|후즈팬덤상/.test(v.title), HMA = ["본상", "OST", "버추얼", "국내 인기상", "글로벌 인기상", "포브스"];
+  const rank = (v) => {
+    const i = isHma(v) ? HMA.findIndex((k) => v.title.includes(k)) : -1;
+    return i >= 0 ? i : (v.links || []).some((l) => l.app === "멜론") ? 50 : 99;
+  };
+  const none = (t) => `<p class="none">${t}</p>`;
+  const mark = () => today() + all().map((v) => dayOf(v) + phase(v) + urgent(v) + endOf(v)).join();
+  setInterval(() => {
+    if (mark() !== sig) return render2();
+    const m = {};
+    all().forEach((v) => m[v.id] = v);
+    document.querySelectorAll(".live .v").forEach((e) => {
+      const v = m[e.dataset.id];
+      if (v && !v.noend) e.querySelector(".lf").textContent = left(endOf(v) - Date.now());
+    });
+  }, 15e3);
+  const setLang = (l) => {
+    var _a2, _b2;
+    lang = l;
+    if (l === "zh-Hant" && !$("tcf") && matchMedia("(hover:hover) and (pointer:fine)").matches) document.head.append(Object.assign(document.createElement("link"), { id: "tcf", rel: "stylesheet", href: "https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-tc@6.0.0/index.css" }));
+    document.documentElement.lang = l;
+    (_a2 = $("hname")) == null ? void 0 : _a2.setAttribute("content", J("PLAVE 투표", "PLAVE 投票", "PLAVE Vote", "PLAVE 投票"));
+    (_b2 = $("hman")) == null ? void 0 : _b2.setAttribute("href", "home-" + J("ko", "zh", "en", "zh") + ".webmanifest");
+    document.title = J("플레이브 투표 모아보기", "PLAVE 投票まとめ", "PLAVE Vote Tracker", "PLAVE 投票總整理");
+    $("q").placeholder = J("검색", "検索", "Search", "搜尋");
+    document.querySelectorAll("[data-ja]").forEach((e) => {
+      var _a3, _b3, _c2;
+      (_b3 = (_a3 = e.dataset).ko) != null ? _b3 : _a3.ko = e.innerHTML;
+      e.innerHTML = Z() ? zh((_c2 = e.dataset.zh) != null ? _c2 : e.dataset.en) : e.dataset[l];
+    });
+    $("lang").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
+    $("who").innerHTML = ["", ...WHO].map((w, i) => `<label><input type="checkbox" id="w${i}" value="${w}">${w ? nm(w) : J("전체", "全", "All", "全部")}</label>`).join("");
+  };
+  const hash = { "#ko": "ko", "#ja": "ja", "#en": "en", "#tw": "zh-Hant", "#hk": "zh-Hant", "#cn": "zh-Hans" }[location.hash];
+  setLang(hash || S.lang || (/^zh/i.test(navigator.language) ? /hant|tw|hk|mo/i.test(navigator.language) ? "zh-Hant" : "zh-Hans" : ((_a = /^(ja|ko)/i.exec(navigator.language)) == null ? void 0 : _a[0].toLowerCase()) || "en"));
+  $("lang").onclick = (e) => {
+    const b = e.target.closest("button");
+    if (b) {
+      S.lang = b.dataset.l;
+      save();
+      setLang(S.lang);
+      render2();
+    }
+  };
+  $("who").onchange = (e) => {
+    const w = e.target.value;
+    S.who = !w ? [] : e.target.checked ? [...S.who, w] : S.who.filter((x) => x !== w);
+    save();
+    render2();
+  };
+  $("kind").onclick = (e) => {
+    const b = e.target.closest("button");
+    if (b) {
+      S.kind = b.dataset.k;
+      save();
+      render2();
+    }
+  };
+  $("app").onchange = (e) => {
+    S.app = e.target.value;
+    save();
+    render2();
+  };
+  $("q").oninput = render2;
+  for (const k of ["left"]) $(k).onchange = (e) => {
+    S[k] = e.target.checked;
+    save();
+    render2();
+  };
+  document.querySelector("main").addEventListener("change", (e) => {
+    if (!("done" in e.target.dataset)) return;
+    const id = e.target.closest(".v").dataset.id;
+    if (e.target.checked) S.done[id] = dayOf(all().find((v) => v.id === id));
+    else delete S.done[id];
+    save();
+    render2();
+  });
+  document.querySelector("main").addEventListener("click", (e) => {
+    if ("edit" in e.target.dataset) open2(all().find((v) => v.id === e.target.closest(".v").dataset.id));
+  });
+  $("fWho").innerHTML = WHO.map((w, i) => `<label class="ck"><input type="checkbox" id="fw${i}" value="${w}">${w}</label>`).join("");
+  $("fLinks").innerHTML = [0, 1, 2].map((i) => `<div class="lk"><input id="fa${i}" list="al" placeholder="앱 이름" aria-label="앱 이름 ${i + 1}"><input id="fu${i}" type="url" placeholder="https://" aria-label="투표 주소 ${i + 1}"></div>`).join("") + `<datalist id="al">${Object.keys(APPS).map((a) => `<option value="${a}">`).join("")}</datalist>`;
+  const noEnd = () => {
+    const n = $("fNo").checked;
+    $("fEnd").required = !n;
+    $("fEnd").disabled = n;
+  };
+  $("fNo").onchange = noEnd;
+  $("add").onclick = () => open2();
+  $("cancel").onclick = () => $("dlg").close();
+  const write = async (id, data) => {
+    try {
+      await db.doc("votes/" + id).set(data);
+      $("dlg").close();
+      return true;
+    } catch (e) {
+      $("ferr").textContent = "저장하지 못했습니다. 수정은 페이지 주인만 할 수 있습니다. 주인이라면 잠시 뒤 다시 시도해 주세요.";
+    }
+  };
+  $("f").onsubmit = (e) => {
+    e.preventDefault();
+    const s = $("fStart").value, no = $("fNo").checked, en = no ? "2099-12-31T23:59" : $("fEnd").value, links = [0, 1, 2].map((i) => ({ app: $("fa" + i).value.trim(), url: $("fu" + i).value.trim() })).filter((l) => l.app);
+    if (!links.length) return $("ferr").textContent = "앱을 하나 이상 적어 주세요.";
+    if (links.some((l) => l.url && !/^https:\/\//.test(l.url))) return $("ferr").textContent = "주소는 https:// 로 시작해야 합니다.";
+    if (s && s >= en) return $("ferr").textContent = "마감이 시작보다 늦어야 합니다.";
+    const d = { title: $("fTitle").value.trim(), who: WHO.filter((w, i) => $("fw" + i).checked), end: en + ":00+09:00", links };
+    if (s) d.start = s + ":00+09:00";
+    if (no) d.noend = true;
+    else {
+      if ($("fDate").checked) d.dateOnly = true;
+      if ($("fWeek").checked) d.weekly = true;
+    }
+    if ($("fDay").checked) d.daily = true;
+    if ($("fNote").value.trim()) d.note = $("fNote").value.trim();
+    if (editing) {
+      for (const x of ["Ja", "En", "Zh"]) for (const k of ["title", "note"]) if (editing[k] === d[k] && editing[k + x]) d[k + x] = editing[k + x];
+      for (const k of ["src", "reset", "bday", "monthly"]) if (editing[k] && (k !== "reset" || d.daily)) d[k] = editing[k];
+    }
+    write((editing == null ? void 0 : editing.id) || "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), d);
+  };
+  $("del").onclick = () => {
+    if ($("del").textContent === "삭제") return $("del").textContent = "정말 삭제";
+    write(editing.id, { deleted: true });
+  };
+  const IDS = ["fTitle", "fNote", "fStart", "fEnd", "fa0", "fu0", "fa1", "fu1", "fa2", "fu2"], CK = ["fDate", "fWeek", "fDay", ...WHO.map((w, i) => "fw" + i), "fNo"], hot = (_b = window.claude) == null ? void 0 : _b.hot;
+  (_c = hot == null ? void 0 : hot.snapshot) == null ? void 0 : _c.call(hot, () => ({ q: $("q").value, open: $("dlg").open, ed: editing, v: IDS.map((i) => $(i).value), c: CK.map((i) => $(i).checked) }));
+  const boot = (d) => {
+    d = d || {};
+    if (d.q) $("q").value = d.q;
+    render2();
+    if (d.open) {
+      open2(d.ed);
+      IDS.forEach((i, n) => $(i).value = d.v[n]);
+      CK.forEach((i, n) => $(i).checked = !!d.c[n]);
+      noEnd();
+    }
+  };
+  (hot == null ? void 0 : hot.ready) ? hot.ready(boot) : boot(hot == null ? void 0 : hot.data);
+  fetch("votes.json", { cache: "no-cache" }).then((r) => {
+    if (!r.ok) throw 0;
+    return r.json();
+  }).then((j) => {
+    var _a2;
+    base = j;
+    const u = (_a2 = j.find((v) => v.id === "_meta")) == null ? void 0 : _a2.updated;
+    if (u) upd = u;
+    render2();
+  }).catch(() => {
+    $("msg").textContent = J("기본 투표 목록을 불러오지 못했습니다. 페이지를 새로 열어 주세요.", "投票リストを読み込めませんでした。ページを開き直してください。", "Could not load the vote list. Please reopen the page.", "無法載入投票清單，請重新開啟頁面。");
+  });
+  (async () => {
+    var _a2;
+    if (!((_a2 = window.claude) == null ? void 0 : _a2.use)) return;
+    const [d, u] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if (!d) return;
+    db = d;
+    let ok = null;
+    try {
+      ok = u ? await u.isOwner() : null;
+    } catch {
+    }
+    edit = ok === true;
+    $("add").hidden = !edit;
+    render2();
+    const t = setTimeout(() => $("msg").textContent = "직접 추가한 투표를 아직 불러오지 못했습니다.", 1e4);
+    db.collection("votes").onSnapshot((s) => {
+      if (!s.metadata.fromCache) {
+        clearTimeout(t);
+        $("msg").textContent = "";
+      }
+      over = {};
+      s.docs.forEach((x) => over[x.id] = x.data());
+      render2();
+    }, () => {
+      clearTimeout(t);
+      $("msg").textContent = "직접 추가한 투표를 불러오지 못했습니다.";
+    });
+  })();
 }
 </script>
 </body></html>
